@@ -21,6 +21,7 @@ services:
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       STUDENT_CACHE_TTL_SECONDS: ${STUDENT_CACHE_TTL_SECONDS:-86400}
       REPORT_TIMEZONE: ${REPORT_TIMEZONE:-Europe/Moscow}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
     expose:
       - "8000"
     depends_on:

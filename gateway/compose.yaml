@@ -16,6 +16,7 @@ services:
       JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       JWT_CLOCK_SKEW_SECONDS: ${JWT_CLOCK_SKEW_SECONDS:-5}
       AUTH_USERS_FILE: /app/config/dev-users.json
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
     ports:
       - "${GATEWAY_PORT:-8000}:8000"
     depends_on:

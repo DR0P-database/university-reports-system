@@ -16,21 +16,33 @@ from shared.models import (
     Student,
     StudentGroup,
 )
+from shared.observability import (
+    install_observability,
+    reset_current_request_id,
+    set_current_request_id,
+)
 
 REQUEST_ID_HEADER = "X-Request-ID"
 
 
-def install_common_handlers(app: FastAPI) -> None:
-    """Register request-id propagation and uniform JSON error envelope."""
+def install_common_handlers(
+    app: FastAPI, *, service_name: str | None = None
+) -> None:
+    """Register observability, request-id propagation, and uniform JSON error envelope."""
+    if service_name is not None:
+        install_observability(app, service_name)
 
     @app.middleware("http")
     async def request_id_middleware(request: Request, call_next: Any) -> Any:
-        request.state.request_id = request.headers.get(REQUEST_ID_HEADER) or str(
-            uuid4()
-        )
-        response = await call_next(request)
-        response.headers[REQUEST_ID_HEADER] = request.state.request_id
-        return response
+        req_id = request.headers.get(REQUEST_ID_HEADER) or str(uuid4())
+        request.state.request_id = req_id
+        token = set_current_request_id(req_id)
+        try:
+            response = await call_next(request)
+            response.headers[REQUEST_ID_HEADER] = req_id
+            return response
+        finally:
+            reset_current_request_id(token)
 
     @app.exception_handler(HTTPException)
     async def http_error_handler(request: Request, exc: HTTPException) -> JSONResponse:

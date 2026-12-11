@@ -16,6 +16,11 @@ from app.auth import (
     create_access_token,
     require_access_token,
 )
+from app.observability import (
+    configure_gateway_logging,
+    gateway_logger,
+    logging_middleware,
+)
 from app.openapi import fetch_service_schemas, merge_openapi_schemas
 from app.request_id import REQUEST_ID_HEADER, get_request_id, request_id_middleware
 
@@ -59,6 +64,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await app.state.client.aclose()
 
 
+configure_gateway_logging()
+
 app = FastAPI(
     title="University Reports API Gateway",
     version="1.0.0",
@@ -67,6 +74,8 @@ app = FastAPI(
     docs_url=None,
     redoc_url=None,
 )
+# Register logging first, request_id second so request_id runs outermost.
+app.middleware("http")(logging_middleware)
 app.middleware("http")(request_id_middleware)
 
 
@@ -157,6 +166,17 @@ async def proxy_reports(request: Request, path: str) -> Response:
         )
     service_name, base_url = target
     upstream = f"{base_url}/api/v1/reports/{path}"
+    gateway_logger.info(
+        "Forwarding %s /api/v1/reports/%s -> %s",
+        request.method,
+        path,
+        service_name,
+        extra={
+            "event": "gateway.proxy.forward",
+            "upstream_service": service_name,
+            "upstream_url": upstream,
+        },
+    )
     try:
         response = await request.app.state.client.request(
             request.method,

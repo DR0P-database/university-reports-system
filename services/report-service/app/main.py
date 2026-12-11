@@ -33,6 +33,7 @@ from shared.models import (
     Student,
     StudentGroup,
 )
+from shared.observability import FlowTracker
 from shared.stores import (
     ElasticLectureStore,
     MongoMaterialStore,
@@ -40,6 +41,7 @@ from shared.stores import (
     StorageUnavailable,
 )
 
+SERVICE_NAME = "report-service"
 logger = logging.getLogger(__name__)
 TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 
@@ -137,7 +139,7 @@ app = FastAPI(
     ],
     lifespan=lifespan,
 )
-install_common_handlers(app)
+install_common_handlers(app, service_name=SERVICE_NAME)
 
 
 def _text_matches(text_value: str | None, term: str, mode: Literal["phrase", "words"]) -> bool:
@@ -202,46 +204,79 @@ async def _fallback_search_lectures_pg_mongo(
 async def _load_students_cache_aside(
     request: Request,
     group_ids: list[UUID],
+    flow: FlowTracker,
 ) -> tuple[list[dict[str, Any]], bool]:
     """Fetch student IDs from PG, read cards from Redis cache-aside, fallback to PG."""
-    try:
-        async with request.app.state.session_factory() as session:
-            id_rows = list(
-                await session.scalars(
-                    select(Student.id).where(Student.group_id.in_(group_ids))
+    with flow.step(
+        source="postgresql",
+        operation="select_student_ids_by_groups",
+        rows_in=len(group_ids),
+    ) as pg_ids_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                id_rows = list(
+                    await session.scalars(
+                        select(Student.id).where(Student.group_id.in_(group_ids))
+                    )
                 )
-            )
-    except SQLAlchemyError as exc:
-        raise dependency_error("postgresql", "PostgreSQL students query failed") from exc
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL students query failed"
+            ) from exc
+        pg_ids_step.set(rows_out=len(id_rows))
 
     if not id_rows:
         return [], True
 
     redis_store = request.app.state.redis
-    if hasattr(redis_store, "get_many_by_ids_with_status"):
-        cached, redis_ok = await redis_store.get_many_by_ids_with_status(id_rows)
-    else:
-        cached = await redis_store.get_many_by_ids(id_rows)
-        redis_ok = True
+    with flow.step(
+        source="redis",
+        operation="mget_student_cards",
+        populates=["items[].student"],
+        rows_in=len(id_rows),
+    ) as redis_step:
+        if hasattr(redis_store, "get_many_by_ids_with_status"):
+            cached, redis_ok = await redis_store.get_many_by_ids_with_status(id_rows)
+        else:
+            cached = await redis_store.get_many_by_ids(id_rows)
+            redis_ok = True
+        missing_ids = [sid for sid in id_rows if str(sid) not in cached]
+        redis_step.set(
+            rows_out=len(cached),
+            status="ok" if redis_ok else "fallback",
+            cache_hits=len(cached),
+            cache_misses=len(missing_ids),
+            redis_available=redis_ok,
+        )
 
-    missing_ids = [sid for sid in id_rows if str(sid) not in cached]
     if missing_ids:
-        try:
-            async with request.app.state.session_factory() as session:
-                rows = list(
-                    await session.scalars(
-                        select(Student).where(Student.id.in_(missing_ids))
+        with flow.step(
+            source="postgresql",
+            operation="load_missing_student_cards",
+            populates=["items[].student"],
+            rows_in=len(missing_ids),
+            fallback_from=None if redis_ok else "redis",
+        ) as pg_cards_step:
+            try:
+                async with request.app.state.session_factory() as session:
+                    rows = list(
+                        await session.scalars(
+                            select(Student).where(Student.id.in_(missing_ids))
+                        )
                     )
-                )
-        except SQLAlchemyError as exc:
-            raise dependency_error(
-                "postgresql", "PostgreSQL student card load failed"
-            ) from exc
-        fetched = [serialize_student(row) for row in rows]
-        if redis_ok:
-            await redis_store.set_many(fetched)
-        for item in fetched:
-            cached[str(item["id"])] = item
+            except SQLAlchemyError as exc:
+                raise dependency_error(
+                    "postgresql", "PostgreSQL student card load failed"
+                ) from exc
+            fetched = [serialize_student(row) for row in rows]
+            if redis_ok:
+                await redis_store.set_many(fetched)
+            for item in fetched:
+                cached[str(item["id"])] = item
+            pg_cards_step.set(
+                rows_out=len(fetched),
+                warmed_redis=redis_ok,
+            )
 
     return [cached[str(sid)] for sid in id_rows if str(sid) in cached], redis_ok
 
@@ -292,123 +327,197 @@ async def lowest_attendance(
 
     sources_used: list[str] = []
     fallbacks: list[str] = []
+    flow = FlowTracker(endpoint="lowest-attendance", service_name=SERVICE_NAME)
 
     # 1. Elasticsearch (primary) -> PostgreSQL + MongoDB (fallback)
     used_es = True
-    try:
-        matched_ids = await request.app.state.elastic.search_all_lecture_ids(
-            term, search_mode
-        )
-        sources_used.append("elasticsearch")
-    except StorageUnavailable:
-        logger.warning("Elasticsearch unavailable; falling back to PostgreSQL + MongoDB")
-        used_es = False
-        lecture_ids, mongo_ok = await _fallback_search_lectures_pg_mongo(
-            request, term, search_mode, course_id
-        )
-        sources_used.append("postgresql")
-        if mongo_ok:
-            sources_used.append("mongodb")
-            fallbacks.append("elasticsearch->postgresql+mongodb")
-        else:
-            fallbacks.append("elasticsearch+mongodb->postgresql")
+    matched_ids: list[str] = []
+    with flow.step(
+        source="elasticsearch",
+        operation="search_all_lecture_ids",
+        populates=["matched_lecture_ids"],
+        term=term,
+        search_mode=search_mode,
+    ) as es_step:
+        try:
+            matched_ids = await request.app.state.elastic.search_all_lecture_ids(
+                term, search_mode
+            )
+            sources_used.append("elasticsearch")
+            es_step.set(rows_out=len(matched_ids))
+        except StorageUnavailable:
+            logger.warning(
+                "Elasticsearch unavailable; falling back to PostgreSQL + MongoDB"
+            )
+            used_es = False
+            es_step.set(status="fallback", fallback_to="postgresql+mongodb")
+
+    if not used_es:
+        with flow.step(
+            source="postgresql+mongodb",
+            operation="fallback_search_lectures",
+            populates=["lecture_ids"],
+            fallback_from="elasticsearch",
+            term=term,
+            search_mode=search_mode,
+        ) as fb_step:
+            lecture_ids, mongo_ok = await _fallback_search_lectures_pg_mongo(
+                request, term, search_mode, course_id
+            )
+            sources_used.append("postgresql")
+            if mongo_ok:
+                sources_used.append("mongodb")
+                fallbacks.append("elasticsearch->postgresql+mongodb")
+            else:
+                fallbacks.append("elasticsearch+mongodb->postgresql")
+            fb_step.set(rows_out=len(lecture_ids), mongo_available=mongo_ok)
 
     if used_es:
         if not matched_ids:
             response.headers["X-Data-Sources"] = ",".join(sources_used)
+            flow.finish(sources_used=sources_used, fallbacks=fallbacks, rows_out=0)
             return report
         matched_uuids = [UUID(item) for item in matched_ids]
         # 2. PostgreSQL: filter matched lectures (lecture_type='lecture', optional course_id)
-        try:
-            async with request.app.state.session_factory() as session:
-                lecture_stmt = select(Lecture.id).where(
-                    Lecture.id.in_(matched_uuids),
-                    Lecture.lecture_type == "lecture",
-                )
-                if course_id is not None:
-                    lecture_stmt = lecture_stmt.where(Lecture.course_id == course_id)
-                lecture_ids = list(await session.scalars(lecture_stmt))
-                if not lecture_ids:
-                    sources_used.append("postgresql")
-                    response.headers["X-Data-Sources"] = ",".join(sources_used)
-                    return report
-                material_rows = list(
-                    await session.scalars(
-                        select(LectureMaterial).where(
-                            LectureMaterial.lecture_id.in_(lecture_ids),
-                            LectureMaterial.content_ref.is_not(None),
+        with flow.step(
+            source="postgresql",
+            operation="filter_lectures_and_material_refs",
+            populates=["lecture_ids", "material_refs"],
+            rows_in=len(matched_uuids),
+            course_id=str(course_id) if course_id else None,
+        ) as pg_lec_step:
+            try:
+                async with request.app.state.session_factory() as session:
+                    lecture_stmt = select(Lecture.id).where(
+                        Lecture.id.in_(matched_uuids),
+                        Lecture.lecture_type == "lecture",
+                    )
+                    if course_id is not None:
+                        lecture_stmt = lecture_stmt.where(
+                            Lecture.course_id == course_id
+                        )
+                    lecture_ids = list(await session.scalars(lecture_stmt))
+                    if not lecture_ids:
+                        sources_used.append("postgresql")
+                        pg_lec_step.set(rows_out=0)
+                        response.headers["X-Data-Sources"] = ",".join(sources_used)
+                        flow.finish(
+                            sources_used=sources_used, fallbacks=fallbacks, rows_out=0
+                        )
+                        return report
+                    material_rows = list(
+                        await session.scalars(
+                            select(LectureMaterial).where(
+                                LectureMaterial.lecture_id.in_(lecture_ids),
+                                LectureMaterial.content_ref.is_not(None),
+                            )
                         )
                     )
-                )
-        except SQLAlchemyError as exc:
-            raise dependency_error(
-                "postgresql", "PostgreSQL lecture query failed"
-            ) from exc
-        sources_used.append("postgresql")
+            except SQLAlchemyError as exc:
+                raise dependency_error(
+                    "postgresql", "PostgreSQL lecture query failed"
+                ) from exc
+            sources_used.append("postgresql")
+            pg_lec_step.set(
+                rows_out=len(lecture_ids),
+                material_refs=len(material_rows),
+            )
 
         # 3. MongoDB: verify backing material documents referenced by content_ref
         if material_rows:
-            try:
-                await request.app.state.mongo.get_many([row.id for row in material_rows])
-                sources_used.append("mongodb")
-            except StorageUnavailable:
-                logger.warning(
-                    "MongoDB unavailable during material check; continuing with ES+PG"
-                )
-                fallbacks.append("mongodb->elasticsearch")
+            with flow.step(
+                source="mongodb",
+                operation="verify_material_documents",
+                rows_in=len(material_rows),
+            ) as mongo_step:
+                try:
+                    mongo_docs = await request.app.state.mongo.get_many(
+                        [row.id for row in material_rows]
+                    )
+                    sources_used.append("mongodb")
+                    mongo_step.set(rows_out=len(mongo_docs))
+                except StorageUnavailable:
+                    logger.warning(
+                        "MongoDB unavailable during material check; continuing with ES+PG"
+                    )
+                    fallbacks.append("mongodb->elasticsearch")
+                    mongo_step.set(status="fallback", fallback_to="elasticsearch")
 
     if not lecture_ids:
         response.headers["X-Data-Sources"] = ",".join(dict.fromkeys(sources_used))
         if fallbacks:
             response.headers["X-Fallback"] = ",".join(fallbacks)
+        flow.finish(sources_used=sources_used, fallbacks=fallbacks, rows_out=0)
         return report
 
     # 4. PostgreSQL: completed schedules within [date_from, end] and <= current time
-    try:
-        async with request.app.state.session_factory() as session:
-            schedule_stmt = select(Schedule).where(
-                Schedule.lecture_id.in_(lecture_ids),
-                Schedule.status == "completed",
-                Schedule.scheduled_date >= date_from,
-                Schedule.scheduled_date <= end,
-            )
-            if group_id is not None:
-                schedule_stmt = schedule_stmt.where(Schedule.group_id == group_id)
-            raw_schedules = list(await session.scalars(schedule_stmt))
-    except SQLAlchemyError as exc:
-        raise dependency_error(
-            "postgresql", "PostgreSQL schedule query failed"
-        ) from exc
+    with flow.step(
+        source="postgresql",
+        operation="select_completed_schedules",
+        populates=["items[].lecture_count"],
+        rows_in=len(lecture_ids),
+        date_from=date_from.isoformat(),
+        date_to=end.isoformat(),
+    ) as sched_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                schedule_stmt = select(Schedule).where(
+                    Schedule.lecture_id.in_(lecture_ids),
+                    Schedule.status == "completed",
+                    Schedule.scheduled_date >= date_from,
+                    Schedule.scheduled_date <= end,
+                )
+                if group_id is not None:
+                    schedule_stmt = schedule_stmt.where(Schedule.group_id == group_id)
+                raw_schedules = list(await session.scalars(schedule_stmt))
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL schedule query failed"
+            ) from exc
 
-    now_naive_time = now.time().replace(tzinfo=None)
-    schedules = [
-        row
-        for row in raw_schedules
-        if row.scheduled_date < today
-        or (row.scheduled_date == today and row.end_time <= now_naive_time)
-    ]
+        now_naive_time = now.time().replace(tzinfo=None)
+        schedules = [
+            row
+            for row in raw_schedules
+            if row.scheduled_date < today
+            or (row.scheduled_date == today and row.end_time <= now_naive_time)
+        ]
+        sched_step.set(rows_out=len(schedules), raw_rows=len(raw_schedules))
+
     if not schedules:
         response.headers["X-Data-Sources"] = ",".join(dict.fromkeys(sources_used))
         if fallbacks:
             response.headers["X-Fallback"] = ",".join(fallbacks)
+        flow.finish(sources_used=sources_used, fallbacks=fallbacks, rows_out=0)
         return report
 
     # 5. PostgreSQL: groups filtered by optional department_id / specialty_id
     candidate_group_ids = sorted({row.group_id for row in schedules})
-    try:
-        async with request.app.state.session_factory() as session:
-            group_stmt = select(StudentGroup).where(
-                StudentGroup.id.in_(candidate_group_ids)
-            )
-            if department_id is not None:
-                group_stmt = group_stmt.where(
-                    StudentGroup.department_id == department_id
+    with flow.step(
+        source="postgresql",
+        operation="select_student_groups",
+        populates=["items[].group"],
+        rows_in=len(candidate_group_ids),
+    ) as grp_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                group_stmt = select(StudentGroup).where(
+                    StudentGroup.id.in_(candidate_group_ids)
                 )
-            if specialty_id is not None:
-                group_stmt = group_stmt.where(StudentGroup.specialty_id == specialty_id)
-            group_rows = list(await session.scalars(group_stmt))
-    except SQLAlchemyError as exc:
-        raise dependency_error("postgresql", "PostgreSQL groups query failed") from exc
+                if department_id is not None:
+                    group_stmt = group_stmt.where(
+                        StudentGroup.department_id == department_id
+                    )
+                if specialty_id is not None:
+                    group_stmt = group_stmt.where(
+                        StudentGroup.specialty_id == specialty_id
+                    )
+                group_rows = list(await session.scalars(group_stmt))
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL groups query failed"
+            ) from exc
+        grp_step.set(rows_out=len(group_rows))
 
     groups = {str(row.id): serialize_group(row) for row in group_rows}
     schedules = [row for row in schedules if str(row.group_id) in groups]
@@ -416,11 +525,12 @@ async def lowest_attendance(
         response.headers["X-Data-Sources"] = ",".join(dict.fromkeys(sources_used))
         if fallbacks:
             response.headers["X-Fallback"] = ",".join(fallbacks)
+        flow.finish(sources_used=sources_used, fallbacks=fallbacks, rows_out=0)
         return report
 
     # 6. Redis cache-aside (+ PostgreSQL fallback): load student cards
     students, redis_ok = await _load_students_cache_aside(
-        request, [row.id for row in group_rows]
+        request, [row.id for row in group_rows], flow
     )
     if redis_ok:
         sources_used.append("redis")
@@ -431,6 +541,7 @@ async def lowest_attendance(
         response.headers["X-Data-Sources"] = ",".join(dict.fromkeys(sources_used))
         if fallbacks:
             response.headers["X-Fallback"] = ",".join(fallbacks)
+        flow.finish(sources_used=sources_used, fallbacks=fallbacks, rows_out=0)
         return report
 
     schedule_by_group: dict[str, list[Schedule]] = defaultdict(list)
@@ -445,23 +556,32 @@ async def lowest_attendance(
     week_from = date_from - timedelta(days=date_from.weekday())
     week_to = end - timedelta(days=end.weekday())
     schedule_ids = [row.id for row in schedules]
-    try:
-        async with request.app.state.session_factory() as session:
-            attendance_rows = list(
-                await session.scalars(
-                    select(Attendance).where(
-                        and_(
-                            Attendance.schedule_id.in_(schedule_ids),
-                            Attendance.week_start_date >= week_from,
-                            Attendance.week_start_date <= week_to,
+    with flow.step(
+        source="postgresql",
+        operation="select_partitioned_attendance",
+        populates=["items[].attended_count"],
+        rows_in=len(schedule_ids),
+        week_from=week_from.isoformat(),
+        week_to=week_to.isoformat(),
+    ) as att_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                attendance_rows = list(
+                    await session.scalars(
+                        select(Attendance).where(
+                            and_(
+                                Attendance.schedule_id.in_(schedule_ids),
+                                Attendance.week_start_date >= week_from,
+                                Attendance.week_start_date <= week_to,
+                            )
                         )
                     )
                 )
-            )
-    except SQLAlchemyError as exc:
-        raise dependency_error(
-            "postgresql", "PostgreSQL attendance query failed"
-        ) from exc
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL attendance query failed"
+            ) from exc
+        att_step.set(rows_out=len(attendance_rows))
 
     present: set[tuple[str, str, date]] = set()
     for row in attendance_rows:
@@ -474,41 +594,73 @@ async def lowest_attendance(
             present.add((str(row.schedule_id), str(row.student_id), row.week_start_date))
 
     # 8. Exact rational ranking (Fraction) before rounding, tie-breaker by student UUID
-    ranked: list[tuple[Fraction, str, ReportItem]] = []
-    for student in students:
-        enrollment_date = date.fromisoformat(str(student["enrollment_date"]))
-        relevant = [
-            lesson
-            for lesson in schedule_by_group.get(str(student["group_id"]), [])
-            if lesson.scheduled_date >= enrollment_date
-        ]
-        if not relevant:
-            continue
-        attended = sum(
-            (
-                str(lesson.id),
-                str(student["id"]),
-                schedule_weeks[str(lesson.id)],
+    with flow.step(
+        source="compute",
+        operation="rank_lowest_attendance_top10",
+        populates=[
+            "items[].attendance_percent",
+            "items[].attended_count",
+            "items[].lecture_count",
+        ],
+        rows_in=len(students),
+    ) as rank_step:
+        ranked: list[tuple[Fraction, str, ReportItem]] = []
+        for student in students:
+            enrollment_date = date.fromisoformat(str(student["enrollment_date"]))
+            relevant = [
+                lesson
+                for lesson in schedule_by_group.get(str(student["group_id"]), [])
+                if lesson.scheduled_date >= enrollment_date
+            ]
+            if not relevant:
+                continue
+            attended = sum(
+                (
+                    str(lesson.id),
+                    str(student["id"]),
+                    schedule_weeks[str(lesson.id)],
+                )
+                in present
+                for lesson in relevant
             )
-            in present
-            for lesson in relevant
-        )
-        ratio = Fraction(attended, len(relevant))
-        item = ReportItem(
-            student=StudentCard.model_validate(student),
-            group=GroupCard.model_validate(groups[str(student["group_id"])]),
-            attendance_percent=round(float(ratio * 100), 2),
-            attended_count=attended,
-            lecture_count=len(relevant),
-        )
-        ranked.append((ratio, str(student["id"]), item))
+            ratio = Fraction(attended, len(relevant))
+            item = ReportItem(
+                student=StudentCard.model_validate(student),
+                group=GroupCard.model_validate(groups[str(student["group_id"])]),
+                attendance_percent=round(float(ratio * 100), 2),
+                attended_count=attended,
+                lecture_count=len(relevant),
+            )
+            ranked.append((ratio, str(student["id"]), item))
 
-    report.items = [
-        item for _, _, item in sorted(ranked, key=lambda row: (row[0], row[1]))[:10]
-    ]
+        report.items = [
+            item
+            for _, _, item in sorted(ranked, key=lambda row: (row[0], row[1]))[:10]
+        ]
+        rank_step.set(rows_out=len(report.items), candidates=len(ranked))
+
     response.headers["X-Data-Sources"] = ",".join(dict.fromkeys(sources_used))
     if fallbacks:
         response.headers["X-Fallback"] = ",".join(fallbacks)
+    flow.finish(
+        sources_used=sources_used,
+        fallbacks=fallbacks,
+        rows_out=len(report.items),
+        field_provenance={
+            "lecture_selection": (
+                "elasticsearch" if used_es else "postgresql.lectures+mongodb"
+            ),
+            "items[].student": (
+                "redis (fallback: postgresql.students)"
+                if redis_ok
+                else "postgresql.students (redis fallback)"
+            ),
+            "items[].group": "postgresql.student_groups",
+            "items[].lecture_count": "postgresql.schedule",
+            "items[].attended_count": "postgresql.attendance (weekly partitions)",
+            "items[].attendance_percent": "compute (Fraction)",
+        },
+    )
     return report
 
 
@@ -527,35 +679,60 @@ async def lecture_materials(
     response: Response,
     lecture_id: UUID,
 ) -> LectureMaterialsResponse:
-    try:
-        async with request.app.state.session_factory() as session:
-            lecture = await session.get(Lecture, lecture_id)
-            if lecture is None:
-                raise HTTPException(404, "Lecture not found")
-            rows = list(
-                await session.scalars(
-                    select(LectureMaterial)
-                    .where(LectureMaterial.lecture_id == lecture_id)
-                    .order_by(LectureMaterial.created_at, LectureMaterial.id)
+    flow = FlowTracker(endpoint="lecture-materials", service_name=SERVICE_NAME)
+    with flow.step(
+        source="postgresql",
+        operation="select_lecture_and_materials",
+        populates=["items[].id", "items[].title", "items[].content_type", "items[].file_url"],
+        lecture_id=str(lecture_id),
+    ) as pg_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                lecture = await session.get(Lecture, lecture_id)
+                if lecture is None:
+                    raise HTTPException(404, "Lecture not found")
+                rows = list(
+                    await session.scalars(
+                        select(LectureMaterial)
+                        .where(LectureMaterial.lecture_id == lecture_id)
+                        .order_by(LectureMaterial.created_at, LectureMaterial.id)
+                    )
                 )
-            )
-    except HTTPException:
-        raise
-    except SQLAlchemyError as exc:
-        raise dependency_error(
-            "postgresql", "PostgreSQL materials query failed"
-        ) from exc
+        except HTTPException:
+            raise
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL materials query failed"
+            ) from exc
+        pg_step.set(rows_out=len(rows))
 
-    try:
-        mongo_docs = await request.app.state.mongo.get_many([row.id for row in rows])
-    except StorageUnavailable as exc:
-        raise dependency_error(exc.storage, str(exc)) from exc
+    with flow.step(
+        source="mongodb",
+        operation="get_many_material_contents",
+        populates=["items[].content_text", "items[].metadata_json"],
+        rows_in=len(rows),
+    ) as mongo_step:
+        try:
+            mongo_docs = await request.app.state.mongo.get_many(
+                [row.id for row in rows]
+            )
+        except StorageUnavailable as exc:
+            raise dependency_error(exc.storage, str(exc)) from exc
+        mongo_step.set(rows_out=len(mongo_docs))
 
     items = [
         MaterialItem.model_validate(serialize_material(row, mongo_docs.get(str(row.id))))
         for row in rows
     ]
     response.headers["X-Data-Sources"] = "postgresql,mongodb"
+    flow.finish(
+        sources_used=["postgresql", "mongodb"],
+        rows_out=len(items),
+        field_provenance={
+            "items[].title,content_type,file_url": "postgresql.lecture_materials",
+            "items[].content_text,metadata_json": "mongodb.lecture_material_contents",
+        },
+    )
     return LectureMaterialsResponse(lecture_id=lecture_id, items=items, total=len(items))
 
 
@@ -574,31 +751,68 @@ async def student_by_card(
     response: Response,
     student_card_number: str,
 ) -> StudentCard:
-    cached = await request.app.state.redis.get_by_card(student_card_number)
+    flow = FlowTracker(endpoint="student-by-card", service_name=SERVICE_NAME)
+    with flow.step(
+        source="redis",
+        operation="get_student_by_card",
+        populates=["student"],
+        student_card_number=student_card_number,
+    ) as redis_step:
+        cached = await request.app.state.redis.get_by_card(student_card_number)
+        redis_step.set(
+            rows_out=1 if cached is not None else 0,
+            cache="HIT" if cached is not None else "MISS",
+        )
+
     if cached is not None:
         response.headers["X-Cache"] = "HIT"
         response.headers["X-Data-Sources"] = "redis"
+        flow.finish(
+            sources_used=["redis"],
+            rows_out=1,
+            field_provenance={"*": "redis (student:card:{card})"},
+        )
         return StudentCard.model_validate(cached)
 
-    try:
-        async with request.app.state.session_factory() as session:
-            row = await session.scalar(
-                select(Student).where(
-                    Student.student_card_number == student_card_number
+    with flow.step(
+        source="postgresql",
+        operation="select_student_by_card",
+        populates=["student"],
+        fallback_from="redis",
+        student_card_number=student_card_number,
+    ) as pg_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                row = await session.scalar(
+                    select(Student).where(
+                        Student.student_card_number == student_card_number
+                    )
                 )
-            )
-    except SQLAlchemyError as exc:
-        raise dependency_error(
-            "postgresql", "PostgreSQL student lookup failed"
-        ) from exc
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL student lookup failed"
+            ) from exc
+        if row is None:
+            pg_step.set(rows_out=0)
+            raise HTTPException(404, "Student not found")
+        serialized = serialize_student(row)
+        pg_step.set(rows_out=1)
 
-    if row is None:
-        raise HTTPException(404, "Student not found")
+    with flow.step(
+        source="redis",
+        operation="warm_student_cache",
+        rows_in=1,
+    ) as warm_step:
+        await request.app.state.redis.set_many([serialized])
+        warm_step.set(rows_out=1)
 
-    serialized = serialize_student(row)
-    await request.app.state.redis.set_many([serialized])
     response.headers["X-Cache"] = "MISS"
     response.headers["X-Data-Sources"] = "postgresql"
+    flow.finish(
+        sources_used=["postgresql"],
+        rows_out=1,
+        field_provenance={"*": "postgresql.students (cache miss -> warmed redis)"},
+    )
     return StudentCard.model_validate(serialized)
 
 

@@ -12,8 +12,9 @@ GATEWAY_DIR = ROOT / "gateway"
 
 
 def _load_gateway_app():
-    if str(GATEWAY_DIR) not in sys.path:
-        sys.path.insert(0, str(GATEWAY_DIR))
+    if str(GATEWAY_DIR) in sys.path:
+        sys.path.remove(str(GATEWAY_DIR))
+    sys.path.insert(0, str(GATEWAY_DIR))
     # Remove any cached 'app' module from other services
     for name in list(sys.modules):
         if name == "app" or name.startswith("app."):

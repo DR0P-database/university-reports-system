@@ -23,8 +23,10 @@ from shared.http_common import (
     serialize_schedule,
 )
 from shared.models import Lecture, LectureCourse, Schedule, Student, StudentGroup
+from shared.observability import FlowTracker
 from shared.stores import Neo4jGraphStore, StorageUnavailable
 
+SERVICE_NAME = "room-report-service"
 logger = logging.getLogger(__name__)
 
 
@@ -90,7 +92,7 @@ app = FastAPI(
     ],
     lifespan=lifespan,
 )
-install_common_handlers(app)
+install_common_handlers(app, service_name=SERVICE_NAME)
 
 
 async def _fallback_groups_and_active_students_pg(
@@ -181,66 +183,120 @@ async def capacity(
     if equipment_term is not None and not equipment_term.strip():
         raise HTTPException(422, "equipment_term must not be blank")
 
+    flow = FlowTracker(endpoint="classroom-capacity", service_name=SERVICE_NAME)
+
     # 1. PostgreSQL: load course & its lectures
-    try:
-        async with request.app.state.session_factory() as session:
-            course_row = await session.get(LectureCourse, course_id)
-            if course_row is None:
-                raise HTTPException(404, "Course not found")
-            if course_row.semester != semester:
-                raise HTTPException(
-                    422, "Course semester does not match the requested semester"
+    with flow.step(
+        source="postgresql",
+        operation="select_course_and_lectures",
+        populates=["course", "items[].lecture", "items[].technical_requirements"],
+        course_id=str(course_id),
+        semester=semester,
+    ) as pg_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                course_row = await session.get(LectureCourse, course_id)
+                if course_row is None:
+                    raise HTTPException(404, "Course not found")
+                if course_row.semester != semester:
+                    raise HTTPException(
+                        422, "Course semester does not match the requested semester"
+                    )
+                lecture_rows = list(
+                    await session.scalars(
+                        select(Lecture)
+                        .where(Lecture.course_id == course_id)
+                        .order_by(Lecture.order_number, Lecture.id)
+                    )
                 )
-            lecture_rows = list(
-                await session.scalars(
-                    select(Lecture)
-                    .where(Lecture.course_id == course_id)
-                    .order_by(Lecture.order_number, Lecture.id)
-                )
-            )
-    except HTTPException:
-        raise
-    except SQLAlchemyError as exc:
-        raise dependency_error(
-            "postgresql", "PostgreSQL course/lecture query failed"
-        ) from exc
+        except HTTPException:
+            raise
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL course/lecture query failed"
+            ) from exc
+        pg_step.set(rows_out=len(lecture_rows))
 
     # 2. Neo4j (primary) -> PostgreSQL (fallback)
     enrollment_year = academic_year - study_year + 1
-    try:
-        groups, listener_count = (
-            await request.app.state.neo4j.find_groups_and_active_students_for_specialty(
+    used_neo4j = True
+    with flow.step(
+        source="neo4j",
+        operation="traverse_specialty_groups_and_active_students",
+        populates=["groups", "listener_count", "required_seats"],
+        specialty_id=str(course_row.specialty_id),
+        enrollment_year=enrollment_year,
+    ) as neo_step:
+        try:
+            groups, listener_count = await request.app.state.neo4j.find_groups_and_active_students_for_specialty(
                 specialty_id=course_row.specialty_id,
                 enrollment_year=enrollment_year,
             )
-        )
-        response.headers["X-Data-Sources"] = "postgresql,neo4j"
-    except StorageUnavailable:
-        logger.warning("Neo4j unavailable in classroom-capacity; falling back to PostgreSQL")
-        groups, listener_count = await _fallback_groups_and_active_students_pg(
-            request, course_row.specialty_id, enrollment_year
-        )
-        response.headers["X-Data-Sources"] = "postgresql"
-        response.headers["X-Fallback"] = "neo4j->postgresql"
-
-    course_card = serialize_course(course_row)
-    items: list[RoomItem] = []
-    normalized_term = equipment_term.casefold().strip() if equipment_term else None
-    for lecture in lecture_rows:
-        requirements = (lecture.requirements or "").strip()
-        if not requirements:
-            continue
-        if normalized_term and normalized_term not in requirements.casefold():
-            continue
-        items.append(
-            RoomItem(
-                lecture=serialize_lecture(lecture),
-                listener_count=listener_count,
-                required_seats=listener_count,
-                technical_requirements=requirements,
+            response.headers["X-Data-Sources"] = "postgresql,neo4j"
+            neo_step.set(rows_out=len(groups), listener_count=listener_count)
+        except StorageUnavailable:
+            logger.warning(
+                "Neo4j unavailable in classroom-capacity; falling back to PostgreSQL"
             )
-        )
+            used_neo4j = False
+            neo_step.set(status="fallback", fallback_to="postgresql")
 
+    if not used_neo4j:
+        with flow.step(
+            source="postgresql",
+            operation="fallback_groups_and_active_students",
+            populates=["groups", "listener_count", "required_seats"],
+            fallback_from="neo4j",
+            specialty_id=str(course_row.specialty_id),
+            enrollment_year=enrollment_year,
+        ) as fb_step:
+            groups, listener_count = await _fallback_groups_and_active_students_pg(
+                request, course_row.specialty_id, enrollment_year
+            )
+            response.headers["X-Data-Sources"] = "postgresql"
+            response.headers["X-Fallback"] = "neo4j->postgresql"
+            fb_step.set(rows_out=len(groups), listener_count=listener_count)
+
+    with flow.step(
+        source="compute",
+        operation="filter_lectures_by_equipment_requirements",
+        populates=["items"],
+        rows_in=len(lecture_rows),
+        equipment_term=equipment_term,
+    ) as compute_step:
+        course_card = serialize_course(course_row)
+        items: list[RoomItem] = []
+        normalized_term = equipment_term.casefold().strip() if equipment_term else None
+        for lecture in lecture_rows:
+            requirements = (lecture.requirements or "").strip()
+            if not requirements:
+                continue
+            if normalized_term and normalized_term not in requirements.casefold():
+                continue
+            items.append(
+                RoomItem(
+                    lecture=serialize_lecture(lecture),
+                    listener_count=listener_count,
+                    required_seats=listener_count,
+                    technical_requirements=requirements,
+                )
+            )
+        compute_step.set(rows_out=len(items))
+
+    flow.finish(
+        sources_used=["postgresql", "neo4j"] if used_neo4j else ["postgresql"],
+        fallbacks=[] if used_neo4j else ["neo4j->postgresql"],
+        rows_out=len(items),
+        field_provenance={
+            "course": "postgresql.lecture_courses",
+            "items[].lecture,technical_requirements": "postgresql.lectures",
+            "groups,listener_count,required_seats": (
+                "neo4j (StudentGroup->Specialty, StudentGroup->Student)"
+                if used_neo4j
+                else "postgresql.student_groups+students (neo4j fallback)"
+            ),
+        },
+    )
     return RoomReport(
         course=course_card,
         semester=semester,
@@ -280,16 +336,39 @@ async def scheduled_courses(
     if semester and study_year and (semester + 1) // 2 != study_year:
         raise HTTPException(422, "Semester does not belong to study_year")
 
+    flow = FlowTracker(endpoint="scheduled-courses", service_name=SERVICE_NAME)
+
     # 1. Neo4j (primary) -> PostgreSQL (fallback)
     used_neo4j = True
-    try:
-        schedules = await request.app.state.neo4j.find_non_cancelled_schedules_in_year(
-            year
-        )
-    except StorageUnavailable:
-        logger.warning("Neo4j unavailable in courses report; falling back to PostgreSQL")
-        used_neo4j = False
-        schedules = await _fallback_schedules_in_year_pg(request, year)
+    schedules: list[dict[str, Any]] = []
+    with flow.step(
+        source="neo4j",
+        operation="find_non_cancelled_schedules_in_year",
+        populates=["items[].scheduled_lesson_count", "items[].first_date", "items[].last_date"],
+        year=year,
+    ) as neo_step:
+        try:
+            schedules = await request.app.state.neo4j.find_non_cancelled_schedules_in_year(
+                year
+            )
+            neo_step.set(rows_out=len(schedules))
+        except StorageUnavailable:
+            logger.warning(
+                "Neo4j unavailable in courses report; falling back to PostgreSQL"
+            )
+            used_neo4j = False
+            neo_step.set(status="fallback", fallback_to="postgresql")
+
+    if not used_neo4j:
+        with flow.step(
+            source="postgresql",
+            operation="fallback_schedules_in_year",
+            populates=["items[].scheduled_lesson_count", "items[].first_date", "items[].last_date"],
+            fallback_from="neo4j",
+            year=year,
+        ) as fb_step:
+            schedules = await _fallback_schedules_in_year_pg(request, year)
+            fb_step.set(rows_out=len(schedules))
 
     response.headers["X-Data-Sources"] = (
         "neo4j,postgresql" if used_neo4j else "postgresql"
@@ -298,58 +377,97 @@ async def scheduled_courses(
         response.headers["X-Fallback"] = "neo4j->postgresql"
 
     if not schedules:
+        flow.finish(
+            sources_used=["neo4j"] if used_neo4j else ["postgresql"],
+            fallbacks=[] if used_neo4j else ["neo4j->postgresql"],
+            rows_out=0,
+        )
         return ScheduledCourses(year=year, items=[])
 
     lecture_ids = sorted({UUID(str(row["lecture_id"])) for row in schedules})
 
     # 2. PostgreSQL: resolve lectures -> courses
-    try:
-        async with request.app.state.session_factory() as session:
-            lecture_rows = list(
-                await session.scalars(
-                    select(Lecture).where(Lecture.id.in_(lecture_ids))
+    with flow.step(
+        source="postgresql",
+        operation="resolve_lectures_to_courses",
+        populates=["items[].course"],
+        rows_in=len(lecture_ids),
+    ) as pg_step:
+        try:
+            async with request.app.state.session_factory() as session:
+                lecture_rows = list(
+                    await session.scalars(
+                        select(Lecture).where(Lecture.id.in_(lecture_ids))
+                    )
                 )
-            )
-            lecture_to_course = {str(row.id): row.course_id for row in lecture_rows}
-            course_ids = sorted(set(lecture_to_course.values()))
-            if not course_ids:
-                return ScheduledCourses(year=year, items=[])
-            course_rows = list(
-                await session.scalars(
-                    select(LectureCourse).where(LectureCourse.id.in_(course_ids))
+                lecture_to_course = {str(row.id): row.course_id for row in lecture_rows}
+                course_ids = sorted(set(lecture_to_course.values()))
+                if not course_ids:
+                    pg_step.set(rows_out=0)
+                    flow.finish(
+                        sources_used=["neo4j", "postgresql"]
+                        if used_neo4j
+                        else ["postgresql"],
+                        fallbacks=[] if used_neo4j else ["neo4j->postgresql"],
+                        rows_out=0,
+                    )
+                    return ScheduledCourses(year=year, items=[])
+                course_rows = list(
+                    await session.scalars(
+                        select(LectureCourse).where(LectureCourse.id.in_(course_ids))
+                    )
                 )
+        except SQLAlchemyError as exc:
+            raise dependency_error(
+                "postgresql", "PostgreSQL courses query failed"
+            ) from exc
+        pg_step.set(rows_out=len(course_rows), lectures_resolved=len(lecture_rows))
+
+    with flow.step(
+        source="compute",
+        operation="aggregate_course_schedule_dates",
+        populates=["items"],
+        rows_in=len(schedules),
+    ) as agg_step:
+        courses: dict[str, dict[str, Any]] = {}
+        for row in course_rows:
+            if semester is not None and row.semester != semester:
+                continue
+            if study_year is not None and (row.semester + 1) // 2 != study_year:
+                continue
+            courses[str(row.id)] = serialize_course(row)
+
+        dates_by_course: dict[str, list[date]] = defaultdict(list)
+        for row in schedules:
+            cid = lecture_to_course.get(str(row["lecture_id"]))
+            if cid is not None and str(cid) in courses:
+                dates_by_course[str(cid)].append(
+                    date.fromisoformat(str(row["scheduled_date"]))
+                )
+
+        result = [
+            ScheduledCourseItem(
+                course=course,
+                scheduled_lesson_count=len(dates_by_course[cid]),
+                first_date=min(dates_by_course[cid]),
+                last_date=max(dates_by_course[cid]),
             )
-    except SQLAlchemyError as exc:
-        raise dependency_error(
-            "postgresql", "PostgreSQL courses query failed"
-        ) from exc
+            for cid, course in courses.items()
+            if dates_by_course.get(cid)
+        ]
+        agg_step.set(rows_out=len(result))
 
-    courses: dict[str, dict[str, Any]] = {}
-    for row in course_rows:
-        if semester is not None and row.semester != semester:
-            continue
-        if study_year is not None and (row.semester + 1) // 2 != study_year:
-            continue
-        courses[str(row.id)] = serialize_course(row)
-
-    dates_by_course: dict[str, list[date]] = defaultdict(list)
-    for row in schedules:
-        cid = lecture_to_course.get(str(row["lecture_id"]))
-        if cid is not None and str(cid) in courses:
-            dates_by_course[str(cid)].append(
-                date.fromisoformat(str(row["scheduled_date"]))
-            )
-
-    result = [
-        ScheduledCourseItem(
-            course=course,
-            scheduled_lesson_count=len(dates_by_course[cid]),
-            first_date=min(dates_by_course[cid]),
-            last_date=max(dates_by_course[cid]),
-        )
-        for cid, course in courses.items()
-        if dates_by_course.get(cid)
-    ]
+    flow.finish(
+        sources_used=["neo4j", "postgresql"] if used_neo4j else ["postgresql"],
+        fallbacks=[] if used_neo4j else ["neo4j->postgresql"],
+        rows_out=len(result),
+        field_provenance={
+            "items[].scheduled_lesson_count,first_date,last_date": (
+                "neo4j (Schedule)" if used_neo4j else "postgresql.schedule (fallback)"
+            ),
+            "items[].course": "postgresql.lectures -> postgresql.lecture_courses",
+        },
+    )
     return ScheduledCourses(
         year=year,
         items=sorted(result, key=lambda item: (item.course["name"], item.course["id"])),
