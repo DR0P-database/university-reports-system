@@ -1,0 +1,178 @@
+@startuml UML_Class_DomainModel
+title UML — Единая реляционная модель PostgreSQL (university_db) и связь с MongoDB
+hide methods
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam ClassBackgroundColor #f8fbfe
+skinparam ClassBorderColor #21384d
+skinparam ArrowColor #355a75
+
+class University <<table: universities>> {
+  +id : UUID <<PK>>
+  +name : VARCHAR(500)
+  +short_name : VARCHAR(100)
+  +founded_year : SMALLINT
+}
+
+class Institute <<table: institutes>> {
+  +id : UUID <<PK>>
+  +university_id : UUID <<FK>>
+  +name : VARCHAR(500)
+  +dean : VARCHAR(300)
+}
+
+class Department <<table: departments>> {
+  +id : UUID <<PK>>
+  +institute_id : UUID <<FK>>
+  +name : VARCHAR(500)
+  +room : VARCHAR(50)
+}
+
+class Specialty <<table: specialties>> {
+  +id : UUID <<PK>>
+  +code : VARCHAR(20) <<UK>>
+  +name : VARCHAR(500)
+  +degree_level : VARCHAR(20)
+  +duration_years : SMALLINT
+}
+
+class DepartmentSpecialty <<table: department_specialties>> {
+  +department_id : UUID <<PK,FK>>
+  +specialty_id : UUID <<PK,FK>>
+  +is_primary : BOOLEAN
+}
+
+class LectureCourse <<table: lecture_courses>> {
+  +id : UUID <<PK>>
+  +specialty_id : UUID <<FK>>
+  +name : VARCHAR(500)
+  +semester : SMALLINT [1..12]
+  +total_hours : SMALLINT
+}
+
+class Lecture <<table: lectures>> {
+  +id : UUID <<PK>>
+  +course_id : UUID <<FK>>
+  +title : VARCHAR(500)
+  +annotation : TEXT
+  +tags : JSONB
+  +lecture_type : VARCHAR(20)
+  +order_number : SMALLINT
+  +requirements : TEXT
+}
+
+class LectureMaterial <<table: lecture_materials>> {
+  +id : UUID <<PK>>
+  +lecture_id : UUID <<FK>>
+  +content_type : VARCHAR(50)
+  +file_url : TEXT
+  +content_ref : TEXT
+}
+
+class MongoMaterialDoc <<MongoDB: lecture_material_contents>> #fff8e7 {
+  +_id : UUID
+  +content_text : String
+  +metadata : JSON
+}
+
+class StudentGroup <<table: student_groups>> {
+  +id : UUID <<PK>>
+  +specialty_id : UUID <<FK>>
+  +department_id : UUID <<FK>>
+  +name : VARCHAR(50) <<UK>>
+  +enrollment_year : SMALLINT
+}
+
+class Student <<table: students>> {
+  +id : UUID <<PK>>
+  +group_id : UUID <<FK>>
+  +first_name : VARCHAR(100)
+  +last_name : VARCHAR(100)
+  +student_card_number : VARCHAR(50) <<UK>>
+  +enrollment_date : DATE
+  +status : VARCHAR(20)
+}
+
+class Schedule <<table: schedule>> {
+  +id : UUID <<PK>>
+  +lecture_id : UUID <<FK>>
+  +group_id : UUID <<FK>>
+  +scheduled_date : DATE
+  +week_start_date : DATE
+  +start_time : TIME
+  +end_time : TIME
+  +status : VARCHAR(20)
+}
+
+class Attendance <<partitioned: RANGE(week_start_date)>> {
+  +id : UUID <<PK>>
+  +week_start_date : DATE <<PK>>
+  +schedule_id : UUID <<FK>>
+  +student_id : UUID <<FK>>
+  +is_present : BOOLEAN
+  +marked_at : TIMESTAMPTZ
+}
+
+University "1" *-- "1..*" Institute : FK RESTRICT
+Institute "1" *-- "1..*" Department : FK RESTRICT
+Department "1" -- "0..*" DepartmentSpecialty : FK CASCADE
+Specialty "1" -- "0..*" DepartmentSpecialty : FK CASCADE
+Specialty "1" -- "1..*" LectureCourse : FK RESTRICT
+LectureCourse "1" *-- "1..*" Lecture : FK CASCADE
+Lecture "1" *-- "0..*" LectureMaterial : FK CASCADE
+LectureMaterial "1" ..> "0..1" MongoMaterialDoc : content_ref
+
+Specialty "1" -- "0..*" StudentGroup : FK RESTRICT
+Department "1" -- "0..*" StudentGroup : FK RESTRICT
+StudentGroup "1" *-- "1..*" Student : FK RESTRICT
+Lecture "1" -- "0..*" Schedule : FK RESTRICT
+StudentGroup "1" -- "0..*" Schedule : FK RESTRICT
+Schedule "1" -- "0..*" Attendance : FK RESTRICT
+Student "1" -- "0..*" Attendance : FK RESTRICT
+@enduml
+
+
+@startuml UML_Sequence_Fallback
+title UML — Последовательность выполнения отчёта (профильная БД + fallback на PostgreSQL)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam SequenceBoxBackgroundColor #f8fbfe
+skinparam ParticipantBackgroundColor #f1f7fc
+skinparam ParticipantBorderColor #21384d
+skinparam ArrowColor #355a75
+
+actor "Пользователь API" as client
+participant "API Gateway" as gw
+participant "Сервис отчёта\n(report / room-report / group-hours)" as svc
+database "Профильная БД\n(Elasticsearch / Neo4j / Redis)" as prof
+database "PostgreSQL (university_db)\n(Единый источник истины)" as pg
+
+client -> gw : POST /api/v1/auth/token
+gw --> client : 200 OK { access_token }
+
+client -> gw : GET /api/v1/reports/* (Bearer JWT)
+gw -> gw : Проверка JWT + X-Request-ID
+gw -> svc : Проксирование запроса
+
+svc -> prof : Профильный запрос\n(поиск lectures_ru_v1 / граф Neo4j / кэш Redis)
+
+alt Профильная БД доступна
+    prof --> svc : Результат проекции
+    svc -> pg : Выборка данных из БД\n(курсы / лекции / партиции attendance)
+    pg --> svc : Строки из university_db
+    svc --> gw : 200 OK\nX-Data-Sources: <профильная>,postgresql
+else Профильная БД недоступна (StorageUnavailable)
+    prof --x svc : Ошибка подключения / таймаут
+    svc -> pg : SQL fallback на PostgreSQL
+    alt PostgreSQL доступен
+        pg --> svc : Эквивалентные эталонные данные
+        svc --> gw : 200 OK\nX-Data-Sources: postgresql\nX-Fallback: <бд>->postgresql
+    else PostgreSQL недоступен
+        pg --x svc : SQLAlchemyError
+        svc --> gw : 503 DEPENDENCY_UNAVAILABLE
+    end
+end
+
+gw --> client : Ответ + X-Request-ID + X-Data-Sources (+ X-Fallback)
+@enduml

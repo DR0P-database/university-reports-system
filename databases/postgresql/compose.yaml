@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_INITDB_ARGS: --encoding=UTF-8 --lc-collate=C --lc-ctype=C
+      PGDATA: /var/lib/postgresql/data/pgdata
+      UNIVERSITY_DB_NAME: ${UNIVERSITY_DB_NAME:-university_db}
+      UNIVERSITY_DB_USER: ${UNIVERSITY_DB_USER:-university_user}
+      UNIVERSITY_DB_PASSWORD: ${UNIVERSITY_DB_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - database-network
+
+  db-migrate:
+    build:
+      context: ../..
+      dockerfile: databases/postgresql/Dockerfile.migrate
+    image: university-reports-system/db-migrate:dev
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${UNIVERSITY_DB_USER:-university_user}:${UNIVERSITY_DB_PASSWORD}@postgres:5432/${UNIVERSITY_DB_NAME:-university_db}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - database-network
+
+  pgadmin:
+    image: dpage/pgadmin4:9.11
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - database-network
+
+volumes:
+  postgres-data:
+  pgadmin-data:

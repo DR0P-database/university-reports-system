@@ -1,0 +1,804 @@
+<mxfile host="65bd71144e" compressed="false" pages="7">
+    <diagram id="c4-l1-context" name="C1 - Контекст">
+        <mxGraphModel dx="841" dy="607" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1040" pageHeight="560" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Контекст University Reports System" vertex="1">
+                    <mxGeometry height="40" width="952" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="Пользователь API" c4Type="Person" c4Description="Получает JWT и запрашивает отчёты ЛР1–ЛР3." label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="user">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=mxgraph.c4.person2;fillColor=#083F75;strokeColor=#06315C;fontColor=#FFFFFF;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];spacingLeft=12;spacingRight=12;" vertex="1">
+                        <mxGeometry height="144" width="195" x="70" y="108" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Docker" c4Type="Person" c4Description="Запускает миграции и единый генератор данных." label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="operator">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=mxgraph.c4.person2;fillColor=#083F75;strokeColor=#06315C;fontColor=#FFFFFF;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];spacingLeft=12;spacingRight=12;" vertex="1">
+                        <mxGeometry height="144" width="195" x="70" y="316" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="University Reports System" c4Type="Software System" c4Description="Единый PostgreSQL (Source of Truth), полиглотные проекции и сервисы отчётов с прямым доступом к БД и fallback на PostgreSQL." label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="system">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#1061B0;strokeColor=#0D5091;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="166" width="360" x="610" y="198" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Запрашивает отчёты ЛР1–ЛР3" c4Technology="HTTP / JSON · Bearer JWT" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="u_sys">
+                    <mxCell edge="1" parent="1" source="user" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.58;exitPerimeter=0;entryX=0;entryY=0.28;entryPerimeter=0;metaEdit=1;startArrow=none;" target="system">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="410" y="192"/>
+                                <mxPoint x="410" y="244"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Применяет миграции и запускает seed / sync / verify" c4Technology="Docker Compose CLI" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="o_sys">
+                    <mxCell edge="1" parent="1" source="operator" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.58;exitPerimeter=0;entryX=0;entryY=0.72;entryPerimeter=0;metaEdit=1;startArrow=none;" target="system">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="410" y="400"/>
+                                <mxPoint x="410" y="318"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="c4-l2-reports" name="C2 - Онлайн-отчёты">
+        <mxGraphModel dx="1051" dy="759" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1680" pageHeight="1260" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Контейнеры системы: онлайн-отчёты (прямой доступ к БД + fallback)" vertex="1">
+                    <mxGeometry height="40" width="1592" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="Пользователь API" c4Type="Person" c4Description="Запрашивает отчёты ЛР1–ЛР3" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="user">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=mxgraph.c4.person2;fillColor=#083F75;strokeColor=#06315C;fontColor=#FFFFFF;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];spacingLeft=12;spacingRight=12;" vertex="1">
+                        <mxGeometry height="144" width="200" x="500" y="78" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="University Reports System" c4Type="ScopeBoundary" c4Application="Software System" label="&lt;b&gt;%c4Name%&lt;/b&gt; [%c4Application%]" id="system">
+                    <mxCell parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;dashed=1;dashPattern=8 4;strokeColor=#666666;strokeWidth=1;fillColor=none;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=9;spacingLeft=14;fontSize=12;fontFamily=Arial;fontColor=#333333;labelBackgroundColor=none;metaEdit=1;container=1;collapsible=0;recursiveResize=0;connectable=0;pointerEvents=0;" vertex="1">
+                        <mxGeometry height="945" width="1600" x="40" y="246" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="API Gateway" c4Type="Container" c4Technology="Python 3.12, FastAPI" c4Description="Выдаёт и проверяет JWT, проксирует /api/v1/reports/*, объединяет OpenAPI" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="gateway">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="98" width="320" x="640" y="46" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="report-service (ЛР1)" c4Type="Container" c4Technology="Python 3.12, FastAPI" c4Description="Топ-10 минимальной посещаемости, материалы лекции и карточка студента" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="lab1">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=hexagon;size=26;perimeter=hexagonPerimeter2;fixedSize=1;rounded=1;spacingLeft=26;spacingRight=26;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="116" width="300" x="120" y="232" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="room-report-service (ЛР2)" c4Type="Container" c4Technology="Python 3.12, FastAPI" c4Description="Вместимость аудиторий и список курсов по расписанию года" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="lab2">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=hexagon;size=26;perimeter=hexagonPerimeter2;fixedSize=1;rounded=1;spacingLeft=26;spacingRight=26;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="116" width="300" x="1180" y="232" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="group-hours-report-service (ЛР3)" c4Type="Container" c4Technology="Python 3.12, FastAPI" c4Description="Плановые и посещённые академические часы по группе и список групп" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="lab3">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=hexagon;size=26;perimeter=hexagonPerimeter2;fixedSize=1;rounded=1;spacingLeft=26;spacingRight=26;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="116" width="340" x="630" y="770" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL (university_db)" c4Type="Container" c4Technology="PostgreSQL 16" c4Description="Единый источник истины (12 таблиц, физические FK, партиции attendance) + fallback" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="118" width="340" x="630" y="232" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Neo4j" c4Type="Container" c4Technology="Neo4j 5" c4Description="Граф структуры, групп, студентов и расписания (ЛР2, ЛР3)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="neo">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="122" width="320" x="640" y="440" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Elasticsearch" c4Type="Container" c4Technology="Elasticsearch 8.16" c4Description="Индекс lectures_ru_v1 с русским стеммером (ЛР1)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="es">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="112" width="290" x="70" y="440" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="MongoDB" c4Type="Container" c4Technology="MongoDB 7" c4Description="academic_content.lecture_material_contents по content_ref (ЛР1)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="mongo">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="290" x="70" y="608" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Redis" c4Type="Container" c4Technology="Redis 7" c4Description="Cache-aside карточек студентов student:id:* и student:card:* (ЛР1, ЛР3)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="redis">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="300" x="1200" y="608" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Логин и запросы отчётов" c4Technology="HTTP / JSON · Bearer JWT" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="u_gw">
+                    <mxCell edge="1" parent="1" source="user" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.58;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="gateway">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="840" y="162"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Маршрутизирует ЛР1" c4Technology="HTTP :8000" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="gw_l1">
+                    <mxCell edge="1" parent="1" source="gateway" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0;exitY=0.65;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="lab1">
+                        <mxGeometry relative="1" x="-0.2" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="310" y="356"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Маршрутизирует ЛР2" c4Technology="HTTP :8000" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="gw_l2">
+                    <mxCell edge="1" parent="1" source="gateway" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.65;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="lab2">
+                        <mxGeometry relative="1" x="-0.2" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="1370" y="356"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Маршрутизирует ЛР3" c4Technology="HTTP :8000" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="gw_l3">
+                    <mxCell edge="1" parent="1" source="gateway" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0;exitY=0.25;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;metaEdit=1;startArrow=none;" target="lab3">
+                        <mxGeometry relative="1" x="-0.75" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="75" y="317"/>
+                                <mxPoint x="75" y="1165"/>
+                                <mxPoint x="840" y="1165"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Лекции, расписание, attendance + fallback" c4Technology="SQL / asyncpg" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l1_pg">
+                    <mxCell edge="1" parent="1" source="lab1" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.45;exitPerimeter=0;entryX=0;entryY=0.45;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Полнотекстовый поиск" c4Technology="HTTP / JSON" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l1_es">
+                    <mxCell edge="1" parent="1" source="lab1" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.25;exitY=1;exitPerimeter=0;entryX=0.48;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="es">
+                        <mxGeometry relative="1" as="geometry">
+                            <mxPoint x="55" as="offset"/>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Тексты материалов" c4Technology="MongoDB wire" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l1_mg">
+                    <mxCell edge="1" parent="1" source="lab1" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.62;exitY=1;exitPerimeter=0;entryX=1;entryY=0.4;entryPerimeter=0;metaEdit=1;startArrow=none;" target="mongo">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="346" y="650"/>
+                                <mxPoint x="455" y="650"/>
+                                <mxPoint x="455" y="900"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Cache-aside студентов" c4Technology="RESP / TCP" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l1_rd">
+                    <mxCell edge="1" parent="1" source="lab1" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.92;exitY=0.85;exitPerimeter=0;entryX=0;entryY=0.25;entryPerimeter=0;metaEdit=1;startArrow=none;" target="redis">
+                        <mxGeometry relative="1" x="-0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="535" y="577"/>
+                                <mxPoint x="535" y="882"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Курсы, требования + fallback Neo4j" c4Technology="SQL / asyncpg" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l2_pg">
+                    <mxCell edge="1" parent="1" source="lab2" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0;exitY=0.45;exitPerimeter=0;entryX=1;entryY=0.45;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Группы, активные, расписание года" c4Technology="Cypher / Bolt" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l2_neo">
+                    <mxCell edge="1" parent="1" source="lab2" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.2;exitY=1;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="neo">
+                        <mxGeometry relative="1" x="-0.2" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="1280" y="747"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Группа, студенты, расписание" c4Technology="Cypher / Bolt" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l3_neo">
+                    <mxCell edge="1" parent="1" source="lab3" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;metaEdit=1;startArrow=none;" target="neo">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Cache-aside студентов" c4Technology="RESP / TCP" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l3_rd">
+                    <mxCell edge="1" parent="1" source="lab3" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.45;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;metaEdit=1;startArrow=none;" target="redis">
+                        <mxGeometry relative="1" x="-0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="1390" y="1068"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Курсы, теги, attendance + fallback" c4Technology="SQL / asyncpg" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="l3_pg">
+                    <mxCell edge="1" parent="1" source="lab3" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0;exitY=0.45;exitPerimeter=0;entryX=0.12;entryY=1;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" x="-0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="580" y="1068"/>
+                                <mxPoint x="580" y="640"/>
+                                <mxPoint x="710" y="640"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="c4-l2-seed" name="C2 - Подготовка данных">
+        <mxGraphModel dx="978" dy="706" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="910" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Контейнеры системы: миграции и единый генератор данных" vertex="1">
+                    <mxGeometry height="40" width="1392" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="Docker" c4Type="Person" c4Description="Запускает db-migrate и tools/data-seeder (seed / sync / verify)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="operator">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=mxgraph.c4.person2;fillColor=#083F75;strokeColor=#06315C;fontColor=#FFFFFF;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];spacingLeft=12;spacingRight=12;" vertex="1">
+                        <mxGeometry height="150" width="200" x="55" y="360" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="University Reports System (database-network)" c4Type="ScopeBoundary" c4Application="Software System" label="&lt;b&gt;%c4Name%&lt;/b&gt; [%c4Application%]" id="system">
+                    <mxCell parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;dashed=1;dashPattern=8 4;strokeColor=#666666;strokeWidth=1;fillColor=none;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=9;spacingLeft=14;fontSize=12;fontFamily=Arial;fontColor=#333333;labelBackgroundColor=none;metaEdit=1;container=1;collapsible=0;recursiveResize=0;connectable=0;pointerEvents=0;" vertex="1">
+                        <mxGeometry height="725" width="1045" x="390" y="104" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="db-migrate" c4Type="Container" c4Technology="Alembic, SQLAlchemy" c4Description="Применяет единую миграцию 12 таблиц, физических FK и партиций attendance" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="migrate">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="130" width="330" x="40" y="66" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="tools/data-seeder" c4Type="Container" c4Technology="Python 3.12 async" c4Description="Команды seed / sync / verify: наполняет PG и MongoDB, строит проекции ES, Neo4j, Redis и сверяет 5 БД" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="seeder">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="185" width="330" x="40" y="320" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL (university_db)" c4Type="Container" c4Technology="PostgreSQL 16" c4Description="Единый источник истины: 12 таблиц и партиции attendance" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="290" x="710" y="42" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="MongoDB" c4Type="Container" c4Technology="MongoDB 7" c4Description="192 документа content_text и metadata" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="mg">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="290" x="710" y="174" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Elasticsearch" c4Type="Container" c4Technology="Elasticsearch 8.16" c4Description="Индекс lectures_ru_v1 (288 документов)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="es">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="290" x="710" y="306" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Neo4j" c4Type="Container" c4Technology="Neo4j 5" c4Description="1464 узла и 1496 связей (UNWIND MERGE)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="neo">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="290" x="710" y="438" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Redis" c4Type="Container" c4Technology="Redis 7" c4Description="1000 карточек student:card:* и student:id:*" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="redis">
+                    <mxCell parent="system" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#2074A1;strokeColor=#145574;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="114" width="290" x="710" y="570" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="docker compose up" c4Technology="Alembic upgrade head" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="op_mig">
+                    <mxCell edge="1" parent="1" source="operator" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.38;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="migrate">
+                        <mxGeometry relative="1" x="-0.2" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="320" y="417"/>
+                                <mxPoint x="320" y="235"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Запускает генератор" c4Technology="seed / sync / verify" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="op_seed">
+                    <mxCell edge="1" parent="1" source="operator" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.68;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="seeder">
+                        <mxGeometry relative="1" x="0.1" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="320" y="462"/>
+                                <mxPoint x="320" y="516"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Создаёт таблицы, FK, партиции" c4Technology="SQL / asyncpg" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="mig_pg">
+                    <mxCell edge="1" parent="1" source="migrate" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.42;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Upsert данных + чтение БД" c4Technology="SQL / asyncpg" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="seed_pg">
+                    <mxCell edge="1" parent="1" source="seeder" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.12;exitPerimeter=0;entryX=0;entryY=0.72;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" x="0.3" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="860" y="446"/>
+                                <mxPoint x="860" y="228"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Запись и чтение текстов" c4Technology="MongoDB wire" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="seed_mg">
+                    <mxCell edge="1" parent="1" source="seeder" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.32;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="mg">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="900" y="483"/>
+                                <mxPoint x="900" y="335"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Очищает и заново собирает lectures_ru_v1" c4Technology="HTTP / bulk" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="seed_es">
+                    <mxCell edge="1" parent="1" source="seeder" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="es">
+                        <mxGeometry relative="1" x="0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="935" y="516"/>
+                                <mxPoint x="935" y="467"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Перенос структуры университета на граф" c4Technology="Cypher / Bolt" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="seed_neo">
+                    <mxCell edge="1" parent="1" source="seeder" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.7;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="neo">
+                        <mxGeometry relative="1" x="0.3" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="900" y="553"/>
+                                <mxPoint x="900" y="599"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="заполнение кэша студентов данными заранее" c4Technology="RESP / pipeline" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="seed_rd">
+                    <mxCell edge="1" parent="1" source="seeder" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.88;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="redis">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="860" y="587"/>
+                                <mxPoint x="860" y="731"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="c4-l3-gateway" name="C3 - Gateway">
+        <mxGraphModel dx="934" dy="674" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1500" pageHeight="840" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Компоненты контейнера API Gateway" vertex="1">
+                    <mxGeometry height="40" width="1412" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="Пользователь API" c4Type="Person" c4Description="Получает JWT и запрашивает отчёты" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="user">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=mxgraph.c4.person2;fillColor=#083F75;strokeColor=#06315C;fontColor=#FFFFFF;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];spacingLeft=12;spacingRight=12;" vertex="1">
+                        <mxGeometry height="150" width="185" x="55" y="295" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="API Gateway" c4Type="ScopeBoundary" c4Application="Container" c4Technology="Python 3.12, FastAPI" label="&lt;b&gt;%c4Name%&lt;/b&gt; [%c4Application%: %c4Technology%]" id="scope">
+                    <mxCell parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;dashed=1;dashPattern=8 4;strokeColor=#666666;strokeWidth=1;fillColor=none;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=9;spacingLeft=14;fontSize=12;fontFamily=Arial;fontColor=#333333;labelBackgroundColor=none;metaEdit=1;container=1;collapsible=0;recursiveResize=0;connectable=0;pointerEvents=0;" vertex="1">
+                        <mxGeometry height="625" width="690" x="380" y="120" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Выдача JWT (auth.py)" c4Type="Component" c4Technology="PyJWT, Argon2" c4Description="Проверяет dev-users.json, выдаёт короткоживущий JWT HS256" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="token">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="118" width="260" x="50" y="55" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Прокси отчётов (main.py)" c4Type="Component" c4Technology="FastAPI, httpx" c4Description="Маршрутизирует /api/v1/reports/*, прокидывает X-Request-ID, X-Cache, X-Data-Sources, X-Fallback" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="proxy">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="150" width="260" x="50" y="230" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Сборка OpenAPI (openapi.py)" c4Type="Component" c4Technology="FastAPI, httpx" c4Description="Объединяет схемы 3 сервисов отчётов в единый /openapi.json и Swagger UI" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="openapi">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="130" width="260" x="50" y="440" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Проверка JWT" c4Type="Component" c4Technology="FastAPI Security, PyJWT" c4Description="Проверяет подпись, iss, aud, iat, nbf, exp и jti" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="guard">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="125" width="250" x="390" y="440" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Маршрутизатор upstream" c4Type="Component" c4Technology="resolve_report_upstream" c4Description="Выбирает целевой контейнер отчёта и управляет таймаутами (trust_env=False)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="router">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="140" width="250" x="390" y="215" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="report-service (ЛР1)" c4Type="Container" c4Technology="FastAPI" c4Description="Посещаемость, материалы, карточка" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="lab1">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=hexagon;size=26;perimeter=hexagonPerimeter2;fixedSize=1;rounded=1;spacingLeft=26;spacingRight=26;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="110" width="240" x="1210" y="165" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="room-report-service (ЛР2)" c4Type="Container" c4Technology="FastAPI" c4Description="Вместимость аудиторий и курсы" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="lab2">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=hexagon;size=26;perimeter=hexagonPerimeter2;fixedSize=1;rounded=1;spacingLeft=26;spacingRight=26;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="110" width="240" x="1210" y="330" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="group-hours-service (ЛР3)" c4Type="Container" c4Technology="FastAPI" c4Description="Часы по группе и список групп" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="lab3">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=hexagon;size=26;perimeter=hexagonPerimeter2;fixedSize=1;rounded=1;spacingLeft=26;spacingRight=26;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="110" width="240" x="1210" y="495" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="POST /api/v1/auth/token" c4Technology="HTTP / JSON" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="u_tok">
+                    <mxCell edge="1" parent="1" source="user" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.45;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="token">
+                        <mxGeometry relative="1" x="0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="290" y="362"/>
+                                <mxPoint x="290" y="234"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="GET /api/v1/reports/*" c4Technology="Bearer JWT" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="u_prx">
+                    <mxCell edge="1" parent="1" source="user" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.68;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="proxy">
+                        <mxGeometry relative="1" x="0.1" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="290" y="397"/>
+                                <mxPoint x="290" y="425"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="GET /docs, /openapi.json" c4Technology="HTTP" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="u_oai">
+                    <mxCell edge="1" parent="1" source="user" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.85;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="openapi">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="275" y="422"/>
+                                <mxPoint x="275" y="625"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Проверяет JWT" c4Technology="Depends" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="p_grd">
+                    <mxCell edge="1" parent="1" source="proxy" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.75;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="guard">
+                        <mxGeometry relative="1" x="0.1" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="730" y="463"/>
+                                <mxPoint x="730" y="622"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Проксирует запрос" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="p_rtr">
+                    <mxCell edge="1" parent="1" source="proxy" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.35;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="router">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Отчёты ЛР1" c4Technology="HTTP :8000" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="r_l1">
+                    <mxCell edge="1" parent="1" source="router" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.22;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="lab1">
+                        <mxGeometry relative="1" x="0.45" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="1110" y="366"/>
+                                <mxPoint x="1110" y="220"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Отчёты ЛР2" c4Technology="HTTP :8000" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="r_l2">
+                    <mxCell edge="1" parent="1" source="router" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="lab2">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Отчёты ЛР3" c4Technology="HTTP :8000" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="r_l3">
+                    <mxCell edge="1" parent="1" source="router" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.78;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="lab3">
+                        <mxGeometry relative="1" x="0.45" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="1110" y="444"/>
+                                <mxPoint x="1110" y="550"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="c4-l3-lab1" name="C3 - ЛР1 (report-service)">
+        <mxGraphModel dx="895" dy="646" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="930" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Компоненты контейнера report-service (ЛР1)" vertex="1">
+                    <mxGeometry height="40" width="1392" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="API Gateway" c4Type="Container" c4Technology="FastAPI" c4Description="Проверяет JWT и маршрутизирует запросы ЛР1" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="gw">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="96" width="280" x="76" y="102" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="report-service (ЛР1)" c4Type="ScopeBoundary" c4Application="Container" c4Technology="Python 3.12, FastAPI" label="&lt;b&gt;%c4Name%&lt;/b&gt; [%c4Application%: %c4Technology%]" id="scope">
+                    <mxCell parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;dashed=1;dashPattern=8 4;strokeColor=#666666;strokeWidth=1;fillColor=none;whiteSpace=wrap;html=1;align=left;verticalAlign=bottom;spacingBottom=9;spacingLeft=14;fontSize=12;fontFamily=Arial;fontColor=#333333;labelBackgroundColor=none;metaEdit=1;container=1;collapsible=0;recursiveResize=0;connectable=0;pointerEvents=0;" vertex="1">
+                        <mxGeometry height="610" width="940" x="48" y="232" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Lab1 Report Router" c4Type="Component" c4Technology="FastAPI (main.py)" c4Description="lowest-attendance, lectures/{id}/materials, students/by-card/{card}; ранжирование Fraction, заголовки X-Data-Sources / X-Fallback" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="api">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="195" width="280" x="28" y="190" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="ElasticLectureStore" c4Type="Component" c4Technology="elasticsearch-py" c4Description="Composite aggregation по lectures_ru_v1 (words / phrase); при отказе — fallback на PG+Mongo" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="es_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="116" width="315" x="580" y="32" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="MongoMaterialStore" c4Type="Component" c4Technology="PyMongo Async" c4Description="Чтение content_text и metadata по lecture_materials.content_ref" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="mg_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="116" width="315" x="580" y="174" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="RedisStudentCache" c4Type="Component" c4Technology="redis.asyncio" c4Description="Cache-aside карточек student:id:* и student:card:* с fallback на PostgreSQL" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="rd_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="116" width="315" x="580" y="316" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL Repo + Fallback" c4Type="Component" c4Technology="SQLAlchemy / asyncpg" c4Description="Лекции, расписание, группы, партиции attendance (partition pruning) + fallback ES/Redis" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="118" width="315" x="580" y="458" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Elasticsearch" c4Type="Container" c4Technology="Elasticsearch 8.16" c4Description="Индекс lectures_ru_v1" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="es">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="116" width="280" x="1150" y="264" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="MongoDB" c4Type="Container" c4Technology="MongoDB 7" c4Description="lecture_material_contents" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="mg">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="116" width="280" x="1150" y="406" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Redis" c4Type="Container" c4Technology="Redis 7" c4Description="Кэш карточек студентов" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="rd">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="116" width="280" x="1150" y="548" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL" c4Type="Container" c4Technology="PostgreSQL 16" c4Description="university_db (Source of Truth)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="118" width="280" x="1150" y="690" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="GET /api/v1/reports/*" c4Technology="HTTP / JSON" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="gw_api">
+                    <mxCell edge="1" parent="1" source="gw" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="api">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="1. Поиск лекций" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_es">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.18;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="es_s">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="430" y="457"/>
+                                <mxPoint x="430" y="322"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="2. Материалы" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_mg">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.4;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="mg_s">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="465" y="500"/>
+                                <mxPoint x="465" y="464"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="3. Кэш студентов" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_rd">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.62;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="rd_s">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="465" y="543"/>
+                                <mxPoint x="465" y="606"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="4. SQL + fallback" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_pg">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.84;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg_s">
+                        <mxGeometry relative="1" x="0.35" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="430" y="586"/>
+                                <mxPoint x="430" y="749"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Composite search" c4Technology="HTTP / JSON" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="es_db">
+                    <mxCell edge="1" parent="1" source="es_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="es">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="get_many по UUID" c4Technology="MongoDB wire" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="mg_db">
+                    <mxCell edge="1" parent="1" source="mg_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="mg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="MGET / GET / SET" c4Technology="RESP / TCP" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="rd_db">
+                    <mxCell edge="1" parent="1" source="rd_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="rd">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="SQL + partition pruning" c4Technology="asyncpg / SQL" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="pg_db">
+                    <mxCell edge="1" parent="1" source="pg_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="c4-l3-lab2" name="C3 - ЛР2 (room-report)">
+        <mxGraphModel dx="765" dy="552" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="760" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Компоненты контейнера room-report-service (ЛР2)" vertex="1">
+                    <mxGeometry height="40" width="1392" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="API Gateway" c4Type="Container" c4Technology="FastAPI" c4Description="Проверяет JWT и маршрутизирует запросы ЛР2" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="gw">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="96" width="280" x="76" y="102" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="room-report-service (ЛР2)" c4Type="ScopeBoundary" c4Application="Container" c4Technology="Python 3.12, FastAPI" label="&lt;b&gt;%c4Name%&lt;/b&gt; [%c4Application%: %c4Technology%]" id="scope">
+                    <mxCell parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;dashed=1;dashPattern=8 4;strokeColor=#666666;strokeWidth=1;fillColor=none;whiteSpace=wrap;html=1;align=left;verticalAlign=bottom;spacingBottom=9;spacingLeft=14;fontSize=12;fontFamily=Arial;fontColor=#333333;labelBackgroundColor=none;metaEdit=1;container=1;collapsible=0;recursiveResize=0;connectable=0;pointerEvents=0;" vertex="1">
+                        <mxGeometry height="430" width="940" x="48" y="232" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Lab2 Report Router" c4Type="Component" c4Technology="FastAPI (main.py)" c4Description="classroom-capacity и courses: валидация семестра/года, фильтрация equipment_term, расчёт required_seats и заголовки X-Fallback" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="api">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="176" width="290" x="28" y="120" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Neo4jGraphStore" c4Type="Component" c4Technology="neo4j async driver" c4Description="Поиск групп специальности и подсчёт активных студентов; выборка неотменённых занятий за год" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="n4_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="134" width="315" x="580" y="56" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL Repo + Fallback" c4Type="Component" c4Technology="SQLAlchemy / asyncpg" c4Description="Чтение lecture_courses и lectures.requirements; автоматический SQL fallback при отказе Neo4j" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="140" width="315" x="580" y="236" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Neo4j" c4Type="Container" c4Technology="Neo4j 5" c4Description="Граф групп, студентов и расписания" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="neo">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="134" width="280" x="1150" y="288" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL" c4Type="Container" c4Technology="PostgreSQL 16" c4Description="university_db (Source of Truth + Fallback)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="140" width="280" x="1150" y="468" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="GET /classroom-capacity, /courses" c4Technology="HTTP / JSON" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="gw_api">
+                    <mxCell edge="1" parent="1" source="gw" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="api">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="1. Граф групп и расписания" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_n4">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.3;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="n4_s">
+                        <mxGeometry relative="1" x="0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="455" y="405"/>
+                                <mxPoint x="455" y="355"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="2. Курсы, требования + fallback" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_pg">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.7;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg_s">
+                        <mxGeometry relative="1" x="0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="455" y="475"/>
+                                <mxPoint x="455" y="538"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Fallback при отказе Neo4j" c4Technology="X-Fallback" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="n4_fb">
+                    <mxCell edge="1" parent="1" source="n4_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#9A7D0A;strokeWidth=1.2;dashed=1;dashPattern=6 4;labelBackgroundColor=#FFFFFF;fontColor=#7D6608;fontSize=12.5;fontFamily=Arial;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg_s">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Cypher-обход" c4Technology="Cypher / Bolt" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="n4_db">
+                    <mxCell edge="1" parent="1" source="n4_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="neo">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="SQL + fallback" c4Technology="asyncpg / SQL" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="pg_db">
+                    <mxCell edge="1" parent="1" source="pg_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="c4-l3-lab3" name="C3 - ЛР3 (group-hours)">
+        <mxGraphModel dx="765" dy="552" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="860" background="#FFFFFF" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#252525;fontSize=24;fontStyle=1;" value="C4 · Компоненты контейнера group-hours-report-service (ЛР3)" vertex="1">
+                    <mxGeometry height="40" width="1392" x="44" y="24" as="geometry"/>
+                </mxCell>
+                <object placeholders="1" c4Name="API Gateway" c4Type="Container" c4Technology="FastAPI" c4Description="Проверяет JWT и маршрутизирует запросы ЛР3" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="gw">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="96" width="280" x="76" y="102" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="group-hours-report-service (ЛР3)" c4Type="ScopeBoundary" c4Application="Container" c4Technology="Python 3.12, FastAPI" label="&lt;b&gt;%c4Name%&lt;/b&gt; [%c4Application%: %c4Technology%]" id="scope">
+                    <mxCell parent="1" style="rounded=1;absoluteArcSize=1;arcSize=20;dashed=1;dashPattern=8 4;strokeColor=#666666;strokeWidth=1;fillColor=none;whiteSpace=wrap;html=1;align=left;verticalAlign=bottom;spacingBottom=9;spacingLeft=14;fontSize=12;fontFamily=Arial;fontColor=#333333;labelBackgroundColor=none;metaEdit=1;container=1;collapsible=0;recursiveResize=0;connectable=0;pointerEvents=0;" vertex="1">
+                        <mxGeometry height="530" width="940" x="48" y="232" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Lab3 Report Router" c4Type="Component" c4Technology="FastAPI (main.py)" c4Description=" Отчёт по часам лекций группы и список групп: расчёт плановых часов (всего и на дату отчёта) и фактически посещённых (по 2 ч за лекцию)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="api">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="190" width="290" x="28" y="165" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Neo4jGraphStore" c4Type="Component" c4Technology="neo4j async driver" c4Description="&#xa;Выборка группы, её студентов и расписания занятий, а также списка групп" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="n4_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="126" width="315" x="580" y="40" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="RedisStudentCache" c4Type="Component" c4Technology="redis.asyncio" c4Description="Пакетный cache-aside карточек student:id:*" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="rd_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="126" width="315" x="580" y="200" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL Repo + Fallback" c4Type="Component" c4Technology="SQLAlchemy / asyncpg" c4Description="lecture_courses, lectures.tags, партиции attendance (pruning) + fallback Neo4j/Redis" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg_s">
+                    <mxCell parent="scope" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;rounded=1;arcSize=10;roundedPerimeter=1;spacingLeft=10;spacingRight=10;fillColor=#C4E5F8;strokeColor=#2086C9;fontColor=#142F42;" vertex="1">
+                        <mxGeometry height="134" width="315" x="580" y="360" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Neo4j" c4Type="Container" c4Technology="Neo4j 5" c4Description="Граф групп, студентов и расписания" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="neo">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="126" width="280" x="1150" y="272" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="Redis" c4Type="Container" c4Technology="Redis 7" c4Description="Кэш карточек студентов" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="rd">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="126" width="280" x="1150" y="432" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Name="PostgreSQL" c4Type="Container" c4Technology="PostgreSQL 16" c4Description="university_db (Source of Truth + Fallback)" label="&lt;div&gt;&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;[%c4Type%: %c4Technology%]&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%c4Description%&lt;/div&gt;" id="pg">
+                    <mxCell parent="1" style="whiteSpace=wrap;html=1;align=center;verticalAlign=middle;labelBackgroundColor=none;fontFamily=Arial;fontSize=12;strokeWidth=1;metaEdit=1;shape=cylinder3;size=15;boundedLbl=1;rounded=0;spacingTop=4;spacingLeft=8;spacingRight=8;fillColor=#566472;strokeColor=#46535F;fontColor=#FFFFFF;" vertex="1">
+                        <mxGeometry height="134" width="280" x="1150" y="592" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="GET /group-lecture-hours, /groups" c4Technology="HTTP / JSON" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="gw_api">
+                    <mxCell edge="1" parent="1" source="gw" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;metaEdit=1;startArrow=none;" target="api">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="1. Группа и расписание" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_n4">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.22;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="n4_s">
+                        <mxGeometry relative="1" x="0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="455" y="439"/>
+                                <mxPoint x="455" y="335"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="2. Карточки студентов" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_rd">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="rd_s">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="3. Курсы, теги, attendance + fallback" label="&lt;div&gt;%c4Description%&lt;/div&gt;" id="a_pg">
+                    <mxCell edge="1" parent="1" source="api" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.78;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg_s">
+                        <mxGeometry relative="1" x="0.25" as="geometry">
+                            <Array as="points">
+                                <mxPoint x="455" y="545"/>
+                                <mxPoint x="455" y="659"/>
+                            </Array>
+                        </mxGeometry>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="Cypher-обход" c4Technology="Cypher / Bolt" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="n4_db">
+                    <mxCell edge="1" parent="1" source="n4_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="neo">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="MGET / SET" c4Technology="RESP / TCP" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="rd_db">
+                    <mxCell edge="1" parent="1" source="rd_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="rd">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object placeholders="1" c4Type="Relationship" c4Description="SQL + partition pruning + fallback" c4Technology="asyncpg / SQL" label="&lt;div&gt;%c4Description%&lt;/div&gt;&lt;div&gt;[%c4Technology%]&lt;/div&gt;" id="pg_db">
+                    <mxCell edge="1" parent="1" source="pg_s" style="noEdgeStyle=1;rounded=0;html=1;endArrow=blockThin;endFill=1;endSize=9;strokeColor=#575757;strokeWidth=1.2;labelBackgroundColor=#FFFFFF;fontColor=#252525;fontSize=12.5;fontFamily=Arial;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;metaEdit=1;startArrow=none;" target="pg">
+                        <mxGeometry relative="1" as="geometry"/>
+                    </mxCell>
+                </object>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

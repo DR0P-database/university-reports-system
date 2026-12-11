@@ -1,0 +1,212 @@
+@startuml DFD_Level_0_Context
+title DFD 0 — Контекст University Reports System
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #202020
+skinparam UsecaseBackgroundColor #ffffff
+skinparam UsecaseBorderColor #202020
+skinparam RectangleBackgroundColor #ffffff
+skinparam RectangleBorderColor #202020
+
+rectangle "E2\nDocker\n(миграции и генератор данных)" as docker
+usecase "0\nUniversity Reports\nSystem" as sys
+rectangle "E1\nПользователь API" as user
+
+docker --> sys : Миграции, параметры SEED_*\n(seed / sync / verify)
+sys --> docker : Статус миграций,\nсводка генерации и проверки
+user --> sys : Логин и пароль;\nпараметры отчётов ЛР1–ЛР3, JWT
+sys --> user : JWT, отчёты ЛР1–ЛР3 / ошибки
+@enduml
+
+
+@startuml DFD_Level_1
+title DFD 1 — Основные процессы и логические хранилища данных
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #202020
+skinparam UsecaseBackgroundColor #ffffff
+skinparam UsecaseBorderColor #202020
+skinparam RectangleBackgroundColor #ffffff
+skinparam RectangleBorderColor #202020
+
+rectangle "E1\nПользователь API" as user
+rectangle "E2\nDocker\n(db-migrate, tools/data-seeder)" as docker
+
+usecase "1.0\nАутентифицировать\nи маршрутизировать\n(API Gateway)" as p1
+usecase "2.0\nФормировать отчёты\nЛР1, ЛР2, ЛР3" as p2
+usecase "3.0\nПодготовка данных\nи сверка 5 БД\n(tools/data-seeder)" as p3
+
+rectangle "────────────────────────────\nD1 · dev-users.json\nУчётные записи и Argon2-хэши\n────────────────────────────" as d1 #transparent;line:transparent
+rectangle "────────────────────────────\nD2 · PostgreSQL (university_db)\n12 таблиц и партиции attendance\n────────────────────────────" as d2 #transparent;line:transparent
+rectangle "────────────────────────────\nD3 · MongoDB и Elasticsearch\nТексты материалов и lectures_ru_v1\n────────────────────────────" as d3 #transparent;line:transparent
+rectangle "────────────────────────────\nD4 · Neo4j и Redis\nГраф университета и кэш студентов\n────────────────────────────" as d4 #transparent;line:transparent
+
+user --> p1 : Логин, запросы + JWT
+p1 --> user : JWT, отчёты ЛР1–ЛР3
+d1 --> p1 : Логины и хэши
+p1 --> p2 : Параметры отчётов ЛР1–ЛР3
+p2 --> p1 : Готовые отчёты ЛР1–ЛР3 (JSON)
+
+d2 --> p2 : Курсы, лекции, расписание,\nпосещаемость (+ fallback)
+d3 --> p2 : Полнотекстовый поиск ES\nи тексты MongoDB
+d4 --> p2 : Граф Neo4j и\nкэш студентов Redis
+p2 --> d4 : Обновление кэша Redis
+
+docker --> p3 : Миграции, SEED_* и режим\n(seed / sync / verify)
+p3 --> docker : Сводка seed / sync / verify
+p3 --> d2 : Upsert данных (12 таблиц и партиций)
+d2 --> p3 : Чтение БД для проекций\nи сверки
+p3 --> d3 : Запись текстов; очистка и\nсборка lectures_ru_v1
+d3 --> p3 : Чтение текстов и сверка
+p3 --> d4 : Перенос на граф и\nзаполнение кэша заранее
+d4 --> p3 : Сверка графа\nи кэша
+@enduml
+
+
+@startuml DFD_Level_2_Lab1
+title DFD 2 — Отчёт ЛР1: топ-10 студентов с минимальной посещаемостью (report-service)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #202020
+skinparam UsecaseBackgroundColor #ffffff
+skinparam UsecaseBorderColor #202020
+
+usecase "1.0\nAPI Gateway\n(запрос / ответ)" as gw #f5f7fa
+
+usecase "2.1.1\nНайти лекции\nпо термину\nили фразе" as p211
+usecase "2.1.2\nОтобрать занятия,\nматериалы\nи группы" as p212
+usecase "2.1.3\nЗагрузить\nкарточки\nстудентов" as p213
+usecase "2.1.4\nРассчитать\nпосещаемость\nи топ-10" as p214
+
+rectangle "────────────────────────\nD3.1 · Elasticsearch\nИндекс lectures_ru_v1\n────────────────────────" as es #transparent;line:transparent
+rectangle "────────────────────────\nD3.2 · MongoDB\nlecture_material_contents\n────────────────────────" as mg #transparent;line:transparent
+rectangle "────────────────────────\nD4.2 · Redis\nКэш карточек student:id:*\n────────────────────────" as rd #transparent;line:transparent
+rectangle "────────────────────────────────────────\nD2 · PostgreSQL (university_db)\nlectures, schedule, student_groups, students, партиции attendance\n────────────────────────────────────────" as pg #transparent;line:transparent
+
+gw --> p211 : Термин, период, фильтры
+p211 --> p212 : ID найденных лекций
+p212 --> p213 : Завершённые занятия и ID групп
+p213 --> p214 : Карточки студентов,\nгруппы и занятия
+p214 --> gw : Отчёт ЛР1: топ-10 студентов\nс минимальной посещаемостью (JSON)
+
+es --> p211 : ID лекций по термину / фразе
+mg --> p212 : Тексты материалов
+pg --> p212 : Лекции, расписание и группы\n(+ fallback ES)
+rd --> p213 : Карточки (кэш)
+p213 --> rd : Обновление кэша
+pg --> p213 : ID и карточки студентов\n(fallback / промах кэша)
+pg --> p214 : Отметки посещаемости\n(attendance)
+@enduml
+
+
+@startuml DFD_Level_2_Lab2
+title DFD 2 — Отчёт ЛР2: требуемая вместимость аудиторий (room-report-service)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #202020
+skinparam UsecaseBackgroundColor #ffffff
+skinparam UsecaseBorderColor #202020
+
+usecase "1.0\nAPI Gateway\n(запрос / ответ)" as gw #f5f7fa
+
+usecase "2.2.1\nПроверить курс\nи отобрать лекции\nс требованиями" as p221
+usecase "2.2.2\nНайти группы\nспециальности и\nактивных студентов" as p222
+usecase "2.2.3\nРассчитать места\nи собрать\nотчёт ЛР2" as p223
+
+rectangle "────────────────────────────\nD2 · PostgreSQL (university_db)\nlecture_courses, lectures (+ fallback Neo4j)\n────────────────────────────" as pg #transparent;line:transparent
+rectangle "────────────────────────────\nD4.1 · Neo4j\nГраф групп, студентов и расписания\n────────────────────────────" as n4 #transparent;line:transparent
+
+gw --> p221 : ID курса, семестр,\nкурс, год, фильтр
+p221 --> p222 : ID специальности, год набора\nи отобранные лекции
+p222 --> p223 : Курс, лекции, группы и\nчисло активных студентов
+p223 --> gw : Отчёт ЛР2: лекции, тех. требования\nи требуемая вместимость (JSON)
+
+pg --> p221 : Карточка курса и лекции\nс тех. требованиями
+n4 --> p222 : Группы специальности и\nчисло активных студентов
+@enduml
+
+
+@startuml DFD_Level_2_Lab3
+title DFD 2 — Отчёт ЛР3: плановые и посещённые часы группы (group-hours-report-service)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #202020
+skinparam UsecaseBackgroundColor #ffffff
+skinparam UsecaseBorderColor #202020
+
+usecase "1.0\nAPI Gateway\n(запрос / ответ)" as gw #f5f7fa
+
+usecase "2.3.1\nВыбрать группу,\nеё студентов и\nрасписание" as p231
+usecase "2.3.2\nЗагрузить\nкарточки\nстудентов" as p232
+usecase "2.3.3\nОтобрать курсы,\nлекции с тегом\nи посещаемость" as p233
+usecase "2.3.4\nРассчитать плановые\nи посещённые часы\n(по 2 ч)" as p234
+
+rectangle "────────────────────────────\nD4.1 · Neo4j\nГраф групп, студентов и расписания\n────────────────────────────" as n4 #transparent;line:transparent
+rectangle "────────────────────────────\nD4.2 · Redis\nКэш карточек student:id:*\n────────────────────────────" as rd #transparent;line:transparent
+rectangle "────────────────────────────────────────\nD2 · PostgreSQL (university_db)\nstudents, lecture_courses, lectures.tags, партиции attendance\n────────────────────────────────────────" as pg #transparent;line:transparent
+
+gw --> p231 : ID группы, тег\nдисциплины, дата
+p231 --> p232 : Группа, её студенты\nи расписание занятий
+p232 --> p233 : Карточки студентов,\nспециальность и занятия
+p233 --> p234 : Студенты, курсы, лекции\nи отметки присутствия
+p234 --> gw : Отчёт ЛР3: плановые (всего и на дату отчёта)\nи фактически посещённые часы (по 2 ч, JSON)
+
+n4 --> p231 : Группа, её студенты\nи расписание занятий
+rd --> p232 : Карточки (кэш)
+p232 --> rd : Обновление кэша
+pg --> p232 : Карточки при промахе\n/ отказе кэша
+pg --> p233 : Курсы, лекции с тегом\nи отметки attendance
+@enduml
+
+
+@startuml DFD_Level_2_Generator
+title DFD 2 — Подготовка данных: миграции, генерация, синхронизация и проверка 5 БД (процесс 3.0)
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #202020
+skinparam UsecaseBackgroundColor #ffffff
+skinparam UsecaseBorderColor #202020
+skinparam RectangleBackgroundColor #ffffff
+skinparam RectangleBorderColor #202020
+
+rectangle "E2\nDocker\n(db-migrate, tools/data-seeder)" as docker
+
+usecase "3.1\nПрименить\nмиграции схемы\n(db-migrate)" as p31
+usecase "3.2\nUpsert данных\nв эталонные БД\n(PG + MongoDB)" as p32
+usecase "3.3\nПостроить\nпроекции\n(ES, Neo4j, Redis)" as p33
+usecase "3.4\nПроверить\nсогласованность\nвсех 5 БД" as p34
+
+rectangle "────────────────────────────\nD2 · PostgreSQL (university_db)\n12 таблиц, физические FK и партиции attendance\n────────────────────────────" as pg #transparent;line:transparent
+rectangle "────────────────────\nD3.2 · MongoDB\n192 документа (текст, metadata)\n────────────────────" as mg #transparent;line:transparent
+rectangle "────────────────────\nD3.1 · Elasticsearch\nlectures_ru_v1 (288 документов)\n────────────────────" as es #transparent;line:transparent
+rectangle "────────────────────\nD4.1 · Neo4j\n1464 узла и 1496 связей\n────────────────────" as n4 #transparent;line:transparent
+rectangle "────────────────────\nD4.2 · Redis\n1000 карточек (id / card)\n────────────────────" as rd #transparent;line:transparent
+
+docker --> p31 : SEED_* и команда\n(seed / sync / verify)
+p31 --> p32 : Готовая схема и SeedConfig
+p32 --> p33 : Источник истины обновлён
+p33 --> p34 : Проекции синхронизированы
+p34 --> docker : Сводка проверки согласованности\n(OK / ошибка)
+
+p31 --> pg : Создаёт таблицы, FK, партиции
+p32 --> pg : Upsert данных\n(12 таблиц и партиций)
+p32 --> mg : Запись текстов\n(192 документа)
+
+pg --> p33 : Чтение БД\nдля проекций
+mg --> p33 : Чтение текстов
+p33 --> es : Очищает и заново\nсобирает lectures_ru_v1
+p33 --> n4 : Перенос структуры\nуниверситета на граф
+p33 --> rd : Заполнение кэша\nстудентов заранее
+
+pg --> p34 : Чтение БД\nдля сверки
+mg --> p34 : Сверка MongoDB
+es --> p34 : Сверка Elasticsearch
+n4 --> p34 : Сверка Neo4j
+rd --> p34 : Сверка Redis
+@enduml

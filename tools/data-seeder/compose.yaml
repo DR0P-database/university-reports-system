@@ -1,0 +1,73 @@
+services:
+  seed-data:
+    build:
+      context: ../..
+      dockerfile: tools/data-seeder/Dockerfile
+    image: university-reports-system/data-seeder:dev
+    profiles: ["tools"]
+    command: ["seed"]
+    environment: &seeder-environment
+      DATABASE_URL: postgresql+asyncpg://${UNIVERSITY_DB_USER:-university_user}:${UNIVERSITY_DB_PASSWORD}@postgres:5432/${UNIVERSITY_DB_NAME:-university_db}
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: 27017
+      MONGODB_ACADEMIC_DB: ${MONGODB_ACADEMIC_DB:-academic_content}
+      MONGODB_USER: ${MONGODB_ACADEMIC_USER:-academic_service}
+      MONGODB_PASSWORD: ${MONGODB_ACADEMIC_PASSWORD}
+      MONGODB_AUTH_SOURCE: ${MONGODB_ACADEMIC_DB:-academic_content}
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      ELASTICSEARCH_LECTURES_INDEX: ${ELASTICSEARCH_LECTURES_INDEX:-lectures}
+      ELASTICSEARCH_TIMEOUT_SECONDS: ${ELASTICSEARCH_TIMEOUT_SECONDS:-5}
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD}
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      STUDENT_CACHE_TTL_SECONDS: ${STUDENT_CACHE_TTL_SECONDS:-86400}
+      SEED_STUDENT_COUNT: ${SEED_STUDENT_COUNT:-1000}
+      SEED_UNIVERSITY_COUNT: ${SEED_UNIVERSITY_COUNT:-2}
+      SEED_GROUP_SIZE: ${SEED_GROUP_SIZE:-30}
+      SEED_WEEK_COUNT: ${SEED_WEEK_COUNT:-4}
+      SEED_START_DATE: ${SEED_START_DATE:-2026-09-07}
+    depends_on: &seeder-dependencies
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+      mongodb:
+        condition: service_healthy
+      mongodb-academic-init:
+        condition: service_completed_successfully
+      elasticsearch:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - database-network
+
+  sync-projections:
+    build:
+      context: ../..
+      dockerfile: tools/data-seeder/Dockerfile
+    image: university-reports-system/data-seeder:dev
+    profiles: ["tools"]
+    command: ["sync"]
+    environment: *seeder-environment
+    depends_on: *seeder-dependencies
+    networks:
+      - database-network
+
+  verify-data:
+    build:
+      context: ../..
+      dockerfile: tools/data-seeder/Dockerfile
+    image: university-reports-system/data-seeder:dev
+    profiles: ["tools"]
+    command: ["verify"]
+    environment: *seeder-environment
+    depends_on: *seeder-dependencies
+    networks:
+      - database-network

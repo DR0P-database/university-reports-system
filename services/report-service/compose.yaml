@@ -1,0 +1,47 @@
+services:
+  report-service:
+    build:
+      context: ../..
+      dockerfile: services/report-service/Dockerfile
+    image: university-reports-system/report-service:dev
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${UNIVERSITY_DB_USER:-university_user}:${UNIVERSITY_DB_PASSWORD}@postgres:5432/${UNIVERSITY_DB_NAME:-university_db}
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      ELASTICSEARCH_LECTURES_INDEX: ${ELASTICSEARCH_LECTURES_INDEX:-lectures}
+      ELASTICSEARCH_TIMEOUT_SECONDS: ${ELASTICSEARCH_TIMEOUT_SECONDS:-5}
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: 27017
+      MONGODB_ACADEMIC_DB: ${MONGODB_ACADEMIC_DB:-academic_content}
+      MONGODB_USER: ${MONGODB_ACADEMIC_USER:-academic_service}
+      MONGODB_PASSWORD: ${MONGODB_ACADEMIC_PASSWORD}
+      MONGODB_AUTH_SOURCE: ${MONGODB_ACADEMIC_DB:-academic_content}
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      STUDENT_CACHE_TTL_SECONDS: ${STUDENT_CACHE_TTL_SECONDS:-86400}
+      REPORT_TIMEZONE: ${REPORT_TIMEZONE:-Europe/Moscow}
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+      elasticsearch:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      mongodb-academic-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    networks:
+      - services-network
+      - database-network

@@ -1,0 +1,20 @@
+name: university-reports-system
+
+include:
+  - path: ./gateway/compose.yaml
+  - path: ./services/report-service/compose.yaml
+  - path: ./services/room-report-service/compose.yaml
+  - path: ./services/group-hours-report-service/compose.yaml
+  - path: ./tools/data-seeder/compose.yaml
+  - path: ./databases/postgresql/compose.yaml
+  - path: ./databases/mongodb/compose.yaml
+  - path: ./databases/elasticsearch/compose.yaml
+  - path: ./databases/neo4j/compose.yaml
+  - path: ./databases/redis/compose.yaml
+
+networks:
+  services-network:
+    name: ${SERVICES_NETWORK_NAME:-university-reports-services-network}
+  database-network:
+    name: ${DATABASE_NETWORK_NAME:-university-reports-database-network}
+    internal: true

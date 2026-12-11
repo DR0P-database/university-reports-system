@@ -1,0 +1,65 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD}
+    ports:
+      - "${MONGODB_PORT:-27017}:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --username $$MONGO_INITDB_ROOT_USERNAME --password $$MONGO_INITDB_ROOT_PASSWORD --authenticationDatabase admin --eval 'db.adminCommand(\"ping\")' | grep 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - database-network
+
+  mongodb-academic-init:
+    image: mongo:7
+    restart: "no"
+    environment:
+      MONGODB_ACADEMIC_DB: ${MONGODB_ACADEMIC_DB:-academic_content}
+      MONGODB_ACADEMIC_USER: ${MONGODB_ACADEMIC_USER:-academic_service}
+      MONGODB_ACADEMIC_PASSWORD: ${MONGODB_ACADEMIC_PASSWORD:-academic-mongo-local-password}
+    command:
+      - mongosh
+      - --quiet
+      - --host
+      - mongodb
+      - --username
+      - ${MONGODB_ROOT_USER}
+      - --password
+      - ${MONGODB_ROOT_PASSWORD}
+      - --authenticationDatabase
+      - admin
+      - /scripts/create-academic-user.js
+    volumes:
+      - ./init/create-academic-user.js:/scripts/create-academic-user.js:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - database-network
+
+  mongo-express:
+    image: mongo-express:1-20-alpine3.19
+    restart: unless-stopped
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGODB_ROOT_USER}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGODB_ROOT_PASSWORD}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGODB_ROOT_USER}:${MONGODB_ROOT_PASSWORD}@mongodb:27017/?authSource=admin
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USER}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD}
+    ports:
+      - "${MONGO_EXPRESS_PORT:-8082}:8081"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - database-network
+
+volumes:
+  mongodb-data:
