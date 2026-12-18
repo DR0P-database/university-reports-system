@@ -83,11 +83,52 @@ class JsonLogFormatter(logging.Formatter):
         return json.dumps(payload, ensure_ascii=False, default=str)
 
 
+class PrettyLogFormatter(logging.Formatter):
+    def __init__(self, service_name: str) -> None:
+        super().__init__()
+        self.service_name = service_name
+
+    def format(self, record: logging.LogRecord) -> str:
+        ts = datetime.fromtimestamp(record.created, tz=UTC).strftime("%d-%m-%Y %H:%M:%S")
+        req_id = get_current_request_id()
+        req_part = f" | req={req_id}" if req_id else ""
+        event = getattr(record, "event", None)
+
+        if event == "data_flow.step":
+            source = getattr(record, "source", "?")
+            op = getattr(record, "operation", "?")
+            rows_out = getattr(record, "rows_out", None)
+            dur = getattr(record, "duration_ms", None)
+            rows_part = f" -> {rows_out} rows" if rows_out is not None else ""
+            dur_part = f" ({dur} ms)" if dur is not None else ""
+            msg = f"[{source}] {op}{rows_part}{dur_part}"
+        elif event == "data_flow.summary":
+            ep = getattr(record, "endpoint", "?")
+            sources = ",".join(getattr(record, "sources_used", []) or [])
+            rows_out = getattr(record, "rows_out", None)
+            dur = getattr(record, "total_duration_ms", None)
+            rows_part = f" | rows={rows_out}" if rows_out is not None else ""
+            dur_part = f" ({dur} ms)" if dur is not None else ""
+            msg = f"DONE {ep} | sources={sources}{rows_part}{dur_part}"
+        else:
+            msg = record.getMessage()
+
+        line = f"{ts} | {record.levelname:<5} | {self.service_name}{req_part} | {msg}"
+        if record.exc_info:
+            line += "\n" + self.formatException(record.exc_info)
+        return line
+
+
 def configure_json_logging(service_name: str) -> None:
     level_name = os.getenv("LOG_LEVEL", "INFO").upper()
     level = getattr(logging, level_name, logging.INFO)
+    log_format = os.getenv("LOG_FORMAT", "pretty").lower()
     root = logging.getLogger()
-    formatter = JsonLogFormatter(service_name)
+    formatter: logging.Formatter = (
+        JsonLogFormatter(service_name)
+        if log_format == "json"
+        else PrettyLogFormatter(service_name)
+    )
     if not root.handlers:
         stream_handler = logging.StreamHandler()
         stream_handler.setFormatter(formatter)

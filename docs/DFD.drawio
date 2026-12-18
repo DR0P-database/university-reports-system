@@ -1,170 +1,614 @@
-<mxfile host="app.diagrams.net" compressed="false" pages="6">
-  <diagram id="dfd-level-0" name="0 - Контекст">
-    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1360" pageHeight="440" math="0" shadow="0" background="#ffffff">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DFD 0 — Контекст University Reports System" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="22" width="1280" height="40" as="geometry"/></mxCell>
-        <mxCell id="e2" value="&lt;b&gt;E2&lt;/b&gt;&lt;br&gt;Docker&lt;br&gt;(миграции и&lt;br&gt;генератор данных)" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1"><mxGeometry x="44" y="195" width="210" height="120" as="geometry"/></mxCell>
-        <mxCell id="p0" value="&lt;b&gt;0&lt;/b&gt;&lt;br&gt;University Reports&lt;br&gt;System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="550" y="135" width="240" height="240" as="geometry"/></mxCell>
-        <mxCell id="e1" value="&lt;b&gt;E1&lt;/b&gt;&lt;br&gt;Пользователь API" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1"><mxGeometry x="1106" y="149" width="210" height="212" as="geometry"/></mxCell>
-        <mxCell id="e2_in" value="Миграции, параметры SEED_*&lt;br&gt;(seed / sync / verify)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.28;exitPerimeter=0;entryX=0.02;entryY=0.38;entryPerimeter=0;" edge="1" source="e2" target="p0" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-20" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="e2_out" value="Статус миграций,&lt;br&gt;сводка генерации и проверки" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.62;exitPerimeter=0;entryX=1;entryY=0.72;entryPerimeter=0;" edge="1" source="p0" target="e2" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="22" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="e1_cred" value="Логин и пароль" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.16;exitPerimeter=0;entryX=0.9;entryY=0.18;entryPerimeter=0;" edge="1" source="e1" target="p0" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="e1_jwt" value="JWT / ошибка 401" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.99;exitY=0.39;exitPerimeter=0;entryX=0;entryY=0.38;entryPerimeter=0;" edge="1" source="p0" target="e1" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="e1_req" value="Параметры отчётов ЛР1–ЛР3, JWT" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.62;exitPerimeter=0;entryX=0.99;entryY=0.61;entryPerimeter=0;" edge="1" source="e1" target="p0" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="e1_res" value="Отчёты ЛР1–ЛР3 / ошибки" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.9;exitY=0.82;exitPerimeter=0;entryX=0;entryY=0.84;entryPerimeter=0;" edge="1" source="p0" target="e1" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram id="dfd-level-1" name="1 - Обзор системы">
-    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1640" pageHeight="870" math="0" shadow="0" background="#ffffff">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DFD 1 — Основные процессы и логические хранилища данных" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="22" width="1560" height="40" as="geometry"/></mxCell>
-        <mxCell id="e1" value="&lt;b&gt;E1&lt;/b&gt;&lt;br&gt;Пользователь API" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1"><mxGeometry x="44" y="118" width="200" height="140" as="geometry"/></mxCell>
-        <mxCell id="p10" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;Аутентифицировать&lt;br&gt;и маршрутизировать&lt;br&gt;(API Gateway)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="430" y="96" width="188" height="188" as="geometry"/></mxCell>
-        <mxCell id="p20" value="&lt;b&gt;2.0&lt;/b&gt;&lt;br&gt;Формировать отчёты&lt;br&gt;ЛР1, ЛР2, ЛР3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1032" y="96" width="188" height="188" as="geometry"/></mxCell>
-        <mxCell id="d1" value="&lt;b&gt;D1 · dev-users.json&lt;/b&gt;&lt;br&gt;Учётные записи и Argon2-хэши" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="394" y="398" width="260" height="60" as="geometry"/></mxCell>
-        <mxCell id="d2" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;12 таблиц и партиции attendance" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="690" y="398" width="276" height="60" as="geometry"/></mxCell>
-        <mxCell id="d3" value="&lt;b&gt;D3 · MongoDB и Elasticsearch&lt;/b&gt;&lt;br&gt;Тексты материалов и lectures_ru_v1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="994" y="398" width="264" height="60" as="geometry"/></mxCell>
-        <mxCell id="d4" value="&lt;b&gt;D4 · Neo4j и Redis&lt;/b&gt;&lt;br&gt;Граф университета и кэш студентов" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="1296" y="398" width="276" height="60" as="geometry"/></mxCell>
-        <mxCell id="e2" value="&lt;b&gt;E2&lt;/b&gt;&lt;br&gt;Docker&lt;br&gt;(db-migrate, tools/data-seeder)" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1"><mxGeometry x="394" y="656" width="260" height="120" as="geometry"/></mxCell>
-        <mxCell id="p30" value="&lt;b&gt;3.0&lt;/b&gt;&lt;br&gt;Подготовка данных&lt;br&gt;и сверка 5 БД&lt;br&gt;(tools/data-seeder)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1028" y="618" width="196" height="196" as="geometry"/></mxCell>
-        <mxCell id="e1_10" value="Логин, запросы + JWT" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.32;exitPerimeter=0;entryX=0.02;entryY=0.35;entryPerimeter=0;" edge="1" source="e1" target="p10" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="10_e1" value="JWT, отчёты ЛР1–ЛР3" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.65;exitPerimeter=0;entryX=1;entryY=0.68;entryPerimeter=0;" edge="1" source="p10" target="e1" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="16" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d1_10" value="Логины и хэши" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="d1" target="p10" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="64" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="10_20" value="Параметры отчётов ЛР1–ЛР3" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.98;exitY=0.32;exitPerimeter=0;entryX=0.02;entryY=0.32;entryPerimeter=0;" edge="1" source="p10" target="p20" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-16" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="20_10" value="Готовые отчёты ЛР1–ЛР3 (JSON)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.6;exitPerimeter=0;entryX=0.98;entryY=0.6;entryPerimeter=0;" edge="1" source="p20" target="p10" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="16" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d2_20" value="Курсы, лекции, расписание,&lt;br&gt;посещаемость (+ fallback)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.18;entryY=0.88;entryPerimeter=0;" edge="1" source="d2" target="p20" parent="1"><mxGeometry x="-0.38" relative="1" as="geometry"><Array as="points"><mxPoint x="828" y="262"/></Array><mxPoint x="96" y="4" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d3_20" value="Полнотекстовый поиск ES&lt;br&gt;и тексты MongoDB" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="d3" target="p20" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="74" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d4_20" value="Граф Neo4j и&lt;br&gt;кэш студентов Redis" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.35;exitY=0;exitPerimeter=0;entryX=0.92;entryY=0.78;entryPerimeter=0;" edge="1" source="d4" target="p20" parent="1"><mxGeometry x="-0.35" relative="1" as="geometry"><Array as="points"><mxPoint x="1393" y="243"/></Array><mxPoint x="-58" y="8" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="20_d4" value="Обновление кэша Redis" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.98;exitY=0.38;exitPerimeter=0;entryX=0.72;entryY=0;entryPerimeter=0;" edge="1" source="p20" target="d4" parent="1"><mxGeometry x="-0.1" relative="1" as="geometry"><Array as="points"><mxPoint x="1495" y="167"/></Array><mxPoint x="0.0" y="-16" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="e2_30" value="Миграции, SEED_* и режим" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.32;exitPerimeter=0;entryX=0.02;entryY=0.41;entryPerimeter=0;" edge="1" source="e2" target="p30" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="30_e2" value="Сводка seed / sync / verify" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.63;exitPerimeter=0;entryX=1;entryY=0.72;entryPerimeter=0;" edge="1" source="p30" target="e2" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="16" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="30_d2" value="Upsert данных (12 таблиц и партиций)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.06;exitY=0.26;exitPerimeter=0;entryX=0.32;entryY=1;entryPerimeter=0;" edge="1" source="p30" target="d2" parent="1"><mxGeometry x="-0.25" relative="1" as="geometry"><Array as="points"><mxPoint x="778" y="669"/></Array><mxPoint x="0.0" y="-16" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d2_30" value="Чтение БД для проекций&lt;br&gt;и сверки" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.74;exitY=1;exitPerimeter=0;entryX=0.22;entryY=0.09;entryPerimeter=0;" edge="1" source="d2" target="p30" parent="1"><mxGeometry x="-0.52" relative="1" as="geometry"><Array as="points"><mxPoint x="894" y="565"/><mxPoint x="1071" y="565"/></Array><mxPoint x="-78" y="0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="30_d3" value="Тексты MongoDB;&lt;br&gt;сборка lectures_ru_v1" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.42;exitY=0.01;exitPerimeter=0;entryX=0.44;entryY=1;entryPerimeter=0;" edge="1" source="p30" target="d3" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="-74" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d3_30" value="Чтение текстов&lt;br&gt;и сверка" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.62;exitY=1;exitPerimeter=0;entryX=0.62;entryY=0.02;entryPerimeter=0;" edge="1" source="d3" target="p30" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="62" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="30_d4" value="Перенос на граф и&lt;br&gt;заполнение кэша заранее" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.98;exitY=0.36;exitPerimeter=0;entryX=0.68;entryY=1;entryPerimeter=0;" edge="1" source="p30" target="d4" parent="1"><mxGeometry x="-0.25" relative="1" as="geometry"><Array as="points"><mxPoint x="1484" y="689"/></Array><mxPoint x="0.0" y="-22" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="d4_30" value="Сверка графа&lt;br&gt;и кэша" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.32;exitY=1;exitPerimeter=0;entryX=0.82;entryY=0.12;entryPerimeter=0;" edge="1" source="d4" target="p30" parent="1"><mxGeometry x="-0.1" relative="1" as="geometry"><Array as="points"><mxPoint x="1384" y="565"/><mxPoint x="1189" y="565"/></Array><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram id="dfd-level-2-lab1" name="2 - ЛР1 (report-service)">
-    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1680" pageHeight="730" math="0" shadow="0" background="#ffffff">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DFD 2 — Отчёт ЛР1: топ-10 студентов с минимальной посещаемостью (report-service)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="22" width="1600" height="40" as="geometry"/></mxCell>
-        <mxCell id="mg" value="&lt;b&gt;D3.2 · MongoDB&lt;/b&gt;&lt;br&gt;lecture_material_contents" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="660" y="146" width="250" height="58" as="geometry"/></mxCell>
-        <mxCell id="rd" value="&lt;b&gt;D4.2 · Redis&lt;/b&gt;&lt;br&gt;Кэш карточек student:id:*" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="1025" y="146" width="250" height="58" as="geometry"/></mxCell>
-        <mxCell id="gw" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;API Gateway&lt;br&gt;(запрос / ответ)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="44" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p211" value="&lt;b&gt;2.1.1&lt;/b&gt;&lt;br&gt;Найти лекции&lt;br&gt;по термину&lt;br&gt;или фразе" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="354" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p212" value="&lt;b&gt;2.1.2&lt;/b&gt;&lt;br&gt;Отобрать занятия,&lt;br&gt;материалы&lt;br&gt;и группы" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="698" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p213" value="&lt;b&gt;2.1.3&lt;/b&gt;&lt;br&gt;Загрузить&lt;br&gt;карточки&lt;br&gt;студентов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1063" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p214" value="&lt;b&gt;2.1.4&lt;/b&gt;&lt;br&gt;Рассчитать&lt;br&gt;посещаемость&lt;br&gt;и топ-10" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1428" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="es" value="&lt;b&gt;D3.1 · Elasticsearch&lt;/b&gt;&lt;br&gt;Индекс lectures_ru_v1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="311" y="616" width="260" height="58" as="geometry"/></mxCell>
-        <mxCell id="pg" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;lectures, schedule, student_groups, students, партиции attendance" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="678" y="616" width="940" height="58" as="geometry"/></mxCell>
-        <mxCell id="gw_in" value="Термин, период,&lt;br&gt;фильтры" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="gw" target="p211" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s12" value="ID найденных&lt;br&gt;лекций" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p211" target="p212" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s23" value="Завершённые занятия&lt;br&gt;и ID групп" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p212" target="p213" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s34" value="Карточки студентов,&lt;br&gt;группы и занятия" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p213" target="p214" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="gw_out" value="Отчёт ЛР1: топ-10 студентов с минимальной посещаемостью (JSON)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p214" target="gw" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="1515" y="96"/><mxPoint x="131" y="96"/></Array><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="es_211" value="ID лекций по термину / фразе" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="es" target="p211" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="114" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="mg_212" value="Тексты материалов" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="mg" target="p212" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="76" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="rd_213" value="Карточки&lt;br&gt;(кэш)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.372;exitY=1;exitPerimeter=0;entryX=0.316;entryY=0.036;entryPerimeter=0;" edge="1" source="rd" target="p213" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="-46" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="213_rd" value="Обновление&lt;br&gt;кэша" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.684;exitY=0.036;exitPerimeter=0;entryX=0.628;entryY=1;entryPerimeter=0;" edge="1" source="p213" target="rd" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="52" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_212" value="Лекции, расписание&lt;br&gt;и группы (+ fallback ES)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.114;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p212" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="80" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_213" value="ID и карточки студентов&lt;br&gt;(fallback / промах кэша)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.502;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p213" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="96" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_214" value="Отметки посещаемости&lt;br&gt;(attendance)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.89;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p214" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="-92" y="0.0" as="offset"/></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram id="dfd-level-2-lab2" name="2 - ЛР2 (room-report)">
-    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1540" pageHeight="640" math="0" shadow="0" background="#ffffff">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DFD 2 — Отчёт ЛР2: требуемая вместимость аудиторий (room-report-service)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="22" width="1460" height="40" as="geometry"/></mxCell>
-        <mxCell id="gw" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;API Gateway&lt;br&gt;(запрос / ответ)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="44" y="220" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p221" value="&lt;b&gt;2.2.1&lt;/b&gt;&lt;br&gt;Проверить курс&lt;br&gt;и отобрать лекции&lt;br&gt;с требованиями" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="430" y="220" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p222" value="&lt;b&gt;2.2.2&lt;/b&gt;&lt;br&gt;Найти группы&lt;br&gt;специальности и&lt;br&gt;активных студентов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="850" y="220" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p223" value="&lt;b&gt;2.2.3&lt;/b&gt;&lt;br&gt;Рассчитать места&lt;br&gt;и собрать&lt;br&gt;отчёт ЛР2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1270" y="220" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="pg" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;lecture_courses, lectures (+ fallback Neo4j)" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="352" y="526" width="330" height="58" as="geometry"/></mxCell>
-        <mxCell id="n4" value="&lt;b&gt;D4.1 · Neo4j&lt;/b&gt;&lt;br&gt;Граф групп, студентов и расписания" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="772" y="526" width="330" height="58" as="geometry"/></mxCell>
-        <mxCell id="gw_in" value="ID курса, семестр,&lt;br&gt;курс, год, фильтр" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="gw" target="p221" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s12" value="ID специальности, год набора&lt;br&gt;и отобранные лекции" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p221" target="p222" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s23" value="Курс, лекции, группы и&lt;br&gt;число активных студентов" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p222" target="p223" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="gw_out" value="Отчёт ЛР2: лекции, технические требования и требуемая вместимость (JSON)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p223" target="gw" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="1357" y="108"/><mxPoint x="131" y="108"/></Array><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_221" value="Карточка курса и лекции&lt;br&gt;с тех. требованиями" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p221" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="96" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="n4_222" value="Группы специальности и&lt;br&gt;число активных студентов" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="n4" target="p222" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="94" y="0.0" as="offset"/></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram id="dfd-level-2-lab3" name="2 - ЛР3 (group-hours)">
-    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1680" pageHeight="730" math="0" shadow="0" background="#ffffff">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DFD 2 — Отчёт ЛР3: плановые и посещённые часы группы (group-hours-report-service)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="22" width="1600" height="40" as="geometry"/></mxCell>
-        <mxCell id="rd" value="&lt;b&gt;D4.2 · Redis&lt;/b&gt;&lt;br&gt;Кэш карточек student:id:*" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="660" y="146" width="250" height="58" as="geometry"/></mxCell>
-        <mxCell id="gw" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;API Gateway&lt;br&gt;(запрос / ответ)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="44" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p231" value="&lt;b&gt;2.3.1&lt;/b&gt;&lt;br&gt;Выбрать группу,&lt;br&gt;её студентов и&lt;br&gt;расписание" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="354" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p232" value="&lt;b&gt;2.3.2&lt;/b&gt;&lt;br&gt;Загрузить&lt;br&gt;карточки&lt;br&gt;студентов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="698" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p233" value="&lt;b&gt;2.3.3&lt;/b&gt;&lt;br&gt;Отобрать курсы,&lt;br&gt;лекции с тегом&lt;br&gt;и посещаемость" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1063" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p234" value="&lt;b&gt;2.3.4&lt;/b&gt;&lt;br&gt;Рассчитать плановые&lt;br&gt;и посещённые часы&lt;br&gt;(по 2 ч)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1428" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="n4" value="&lt;b&gt;D4.1 · Neo4j&lt;/b&gt;&lt;br&gt;Граф групп, студентов и расписания" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="286" y="616" width="310" height="58" as="geometry"/></mxCell>
-        <mxCell id="pg" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;students, lecture_courses, lectures.tags, партиции attendance" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="678" y="616" width="590" height="58" as="geometry"/></mxCell>
-        <mxCell id="gw_in" value="ID группы, тег&lt;br&gt;дисциплины, дата" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="gw" target="p231" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s12" value="Группа, её студенты&lt;br&gt;и расписание занятий" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p231" target="p232" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s23" value="Карточки студентов,&lt;br&gt;специальность и занятия" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p232" target="p233" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s34" value="Студенты, курсы, лекции&lt;br&gt;и отметки присутствия" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p233" target="p234" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="gw_out" value="Отчёт ЛР3: плановые (всего и на дату отчёта) и фактически посещённые часы (по 2 ч, JSON)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p234" target="gw" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="1515" y="96"/><mxPoint x="131" y="96"/></Array><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="n4_231" value="Группа, её студенты&lt;br&gt;и расписание занятий" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="n4" target="p231" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="86" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="rd_232" value="Карточки&lt;br&gt;(кэш)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.372;exitY=1;exitPerimeter=0;entryX=0.316;entryY=0.036;entryPerimeter=0;" edge="1" source="rd" target="p232" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="-46" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="232_rd" value="Обновление&lt;br&gt;кэша" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.684;exitY=0.036;exitPerimeter=0;entryX=0.628;entryY=1;entryPerimeter=0;" edge="1" source="p232" target="rd" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="52" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_232" value="Карточки при промахе&lt;br&gt;/ отказе кэша" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.181;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p232" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="74" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_233" value="Курсы, лекции с тегом&lt;br&gt;и отметки attendance" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.8;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p233" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="96" y="0.0" as="offset"/></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram id="dfd-level-2-seeder" name="2 - Подготовка данных">
-    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1860" pageHeight="840" math="0" shadow="0" background="#ffffff">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DFD 2 — Подготовка данных: миграции, генерация, синхронизация и проверка 5 БД (процесс 3.0)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="22" width="1780" height="40" as="geometry"/></mxCell>
-        <mxCell id="pg" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;12 таблиц, физические FK и партиции attendance" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="430" y="146" width="1210" height="58" as="geometry"/></mxCell>
-        <mxCell id="e2" value="&lt;b&gt;E2&lt;/b&gt;&lt;br&gt;Docker&lt;br&gt;(db-migrate,&lt;br&gt;tools/data-seeder)" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1"><mxGeometry x="44" y="347" width="200" height="120" as="geometry"/></mxCell>
-        <mxCell id="p31" value="&lt;b&gt;3.1&lt;/b&gt;&lt;br&gt;Применить&lt;br&gt;миграции схемы&lt;br&gt;(db-migrate)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="406" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p32" value="&lt;b&gt;3.2&lt;/b&gt;&lt;br&gt;Upsert данных&lt;br&gt;в эталонные БД&lt;br&gt;(PG + MongoDB)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="736" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p33" value="&lt;b&gt;3.3&lt;/b&gt;&lt;br&gt;Построить&lt;br&gt;проекции&lt;br&gt;(ES, Neo4j, Redis)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1136" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="p34" value="&lt;b&gt;3.4&lt;/b&gt;&lt;br&gt;Проверить&lt;br&gt;согласованность&lt;br&gt;всех 5 БД" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1"><mxGeometry x="1590" y="320" width="174" height="174" as="geometry"/></mxCell>
-        <mxCell id="mg" value="&lt;b&gt;D3.2 · MongoDB&lt;/b&gt;&lt;br&gt;192 документа content_text" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="645" y="616" width="220" height="58" as="geometry"/></mxCell>
-        <mxCell id="es" value="&lt;b&gt;D3.1 · Elasticsearch&lt;/b&gt;&lt;br&gt;lectures_ru_v1 (288 док.)" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="889" y="616" width="220" height="58" as="geometry"/></mxCell>
-        <mxCell id="n4" value="&lt;b&gt;D4.1 · Neo4j&lt;/b&gt;&lt;br&gt;1464 узла и 1496 связей" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="1133" y="616" width="220" height="58" as="geometry"/></mxCell>
-        <mxCell id="rd" value="&lt;b&gt;D4.2 · Redis&lt;/b&gt;&lt;br&gt;1000 карточек (id / card)" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1"><mxGeometry x="1369" y="616" width="210" height="58" as="geometry"/></mxCell>
-        <mxCell id="e2_31" value="SEED_* и команда&lt;br&gt;(seed / sync / verify)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="e2" target="p31" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="g12" value="Готовая схема&lt;br&gt;и SeedConfig" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p31" target="p32" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="g23" value="Источник истины&lt;br&gt;обновлён" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p32" target="p33" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="g34" value="Проекции&lt;br&gt;синхронизированы" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p33" target="p34" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="0.0" y="-24" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="p34_e2" value="Сводка проверки согласованности (OK / ошибка)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.74;exitY=0.06;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p34" target="e2" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><Array as="points"><mxPoint x="1719" y="96"/><mxPoint x="144" y="96"/></Array><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="m_pg" value="Создаёт таблицы,&lt;br&gt;FK, партиции" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.052;entryY=1;entryPerimeter=0;" edge="1" source="p31" target="pg" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="74" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s_pg" value="Upsert данных&lt;br&gt;(12 таблиц и партиций)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.325;entryY=1;entryPerimeter=0;" edge="1" source="p32" target="pg" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="86" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_sync" value="Чтение БД&lt;br&gt;для проекций" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.655;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="pg" target="p33" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="76" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="pg_ver" value="Чтение БД&lt;br&gt;для сверки" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.985;exitY=1;exitPerimeter=0;entryX=0.18;entryY=0.11;entryPerimeter=0;" edge="1" source="pg" target="p34" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="-62" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="s_mg" value="Запись текстов&lt;br&gt;(192 документа)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.38;exitY=0.98;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p32" target="mg" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="-64" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="mg_sync" value="Чтение текстов" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.82;exitY=0;exitPerimeter=0;entryX=0.12;entryY=0.82;entryPerimeter=0;" edge="1" source="mg" target="p33" parent="1"><mxGeometry x="-0.1" relative="1" as="geometry"><Array as="points"><mxPoint x="822" y="540"/><mxPoint x="1157" y="540"/></Array><mxPoint x="0.0" y="-14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="sync_es" value="Очищает и заново&lt;br&gt;собирает lectures_ru_v1" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.3;exitY=0.95;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p33" target="es" parent="1"><mxGeometry x="0.1" relative="1" as="geometry"><Array as="points"><mxPoint x="1188" y="565"/><mxPoint x="999" y="565"/></Array><mxPoint x="0.0" y="-20" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="sync_n4" value="Перенос структуры&lt;br&gt;на граф" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.55;exitY=0.99;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p33" target="n4" parent="1"><mxGeometry x="0.0" relative="1" as="geometry"><mxPoint x="68" y="0.0" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="sync_rd" value="Заполнение кэша&lt;br&gt;студентов заранее" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.92;exitY=0.78;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p33" target="rd" parent="1"><mxGeometry x="-0.2" relative="1" as="geometry"><Array as="points"><mxPoint x="1474" y="456"/></Array><mxPoint x="0.0" y="-22" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="ver_rd" value="Сверка Redis" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.26;entryY=0.94;entryPerimeter=0;" edge="1" source="rd" target="p34" parent="1"><mxGeometry x="-0.5" relative="1" as="geometry"><Array as="points"><mxPoint x="1474" y="706"/><mxPoint x="1635" y="706"/></Array><mxPoint x="0.0" y="14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="ver_n4" value="Сверка Neo4j" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.46;entryY=0.99;entryPerimeter=0;" edge="1" source="n4" target="p34" parent="1"><mxGeometry x="-0.3" relative="1" as="geometry"><Array as="points"><mxPoint x="1243" y="736"/><mxPoint x="1670" y="736"/></Array><mxPoint x="0.0" y="14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="ver_es" value="Сверка Elasticsearch" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.66;entryY=0.97;entryPerimeter=0;" edge="1" source="es" target="p34" parent="1"><mxGeometry x="-0.2" relative="1" as="geometry"><Array as="points"><mxPoint x="999" y="766"/><mxPoint x="1705" y="766"/></Array><mxPoint x="0.0" y="14" as="offset"/></mxGeometry></mxCell>
-        <mxCell id="ver_mg" value="Сверка MongoDB" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.84;entryY=0.88;entryPerimeter=0;" edge="1" source="mg" target="p34" parent="1"><mxGeometry x="-0.2" relative="1" as="geometry"><Array as="points"><mxPoint x="755" y="796"/><mxPoint x="1736" y="796"/></Array><mxPoint x="0.0" y="14" as="offset"/></mxGeometry></mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+<mxfile host="65bd71144e" compressed="false" pages="6">
+    <diagram id="dfd-level-0" name="0 - Контекст">
+        <mxGraphModel dx="1328" dy="787" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="440" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" value="DFD 0 — Контекст University Reports System" vertex="1">
+                    <mxGeometry height="40" width="1280" x="40" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" value="&lt;b&gt;E2&lt;/b&gt;&lt;br&gt;Docker&lt;br&gt;(миграции и&lt;br&gt;генератор данных)" vertex="1">
+                    <mxGeometry height="120" width="210" x="44" y="195" as="geometry"/>
+                </mxCell>
+                <mxCell id="p0" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;0&lt;/b&gt;&lt;br&gt;University Reports&lt;br&gt;System" vertex="1">
+                    <mxGeometry height="240" width="240" x="550" y="135" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" value="&lt;b&gt;E1&lt;/b&gt;&lt;br&gt;Пользователь API" vertex="1">
+                    <mxGeometry height="212" width="210" x="1106" y="149" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2_in" edge="1" parent="1" source="e2" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.28;exitPerimeter=0;entryX=0.02;entryY=0.38;entryPerimeter=0;" target="p0" value="Миграции, параметры SEED_*&lt;br&gt;(seed / sync / verify)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-20" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2_out" edge="1" parent="1" source="p0" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.62;exitPerimeter=0;entryX=1;entryY=0.72;entryPerimeter=0;" target="e2" value="Статус миграций,&lt;br&gt;сводка генерации и проверки">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="22" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e1_cred" edge="1" parent="1" source="e1" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.16;exitPerimeter=0;entryX=0.9;entryY=0.18;entryPerimeter=0;" target="p0" value="Логин и пароль">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e1_jwt" edge="1" parent="1" source="p0" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.99;exitY=0.39;exitPerimeter=0;entryX=0;entryY=0.38;entryPerimeter=0;" target="e1" value="JWT / ошибка 401">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e1_req" edge="1" parent="1" source="e1" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0;exitY=0.62;exitPerimeter=0;entryX=0.99;entryY=0.61;entryPerimeter=0;" target="p0" value="Параметры отчётов ЛР1–ЛР3, JWT">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e1_res" edge="1" parent="1" source="p0" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.9;exitY=0.82;exitPerimeter=0;entryX=0;entryY=0.84;entryPerimeter=0;" target="e1" value="Отчёты ЛР1–ЛР3 / ошибки">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="dfd-level-1" name="1 - Обзор системы">
+        <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1640" pageHeight="870" math="0" shadow="0" background="#ffffff">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="DFD 1 — Основные процессы и логические хранилища данных" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="22" width="1560" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="&lt;b&gt;E1&lt;/b&gt;&lt;br&gt;Пользователь API" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1">
+                    <mxGeometry x="44" y="118" width="200" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="p10" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;Аутентифицировать&lt;br&gt;и маршрутизировать&lt;br&gt;(API Gateway)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="430" y="96" width="188" height="188" as="geometry"/>
+                </mxCell>
+                <mxCell id="p20" value="&lt;b&gt;2.0&lt;/b&gt;&lt;br&gt;Формировать отчёты&lt;br&gt;ЛР1, ЛР2, ЛР3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="1032" y="96" width="188" height="188" as="geometry"/>
+                </mxCell>
+                <mxCell id="d1" value="&lt;b&gt;D1 · dev-users.json&lt;/b&gt;&lt;br&gt;Учётные записи и Argon2-хэши" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="394" y="398" width="260" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="d2" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;12 таблиц и партиции attendance" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="690" y="398" width="276" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="d3" value="&lt;b&gt;D3 · MongoDB и Elasticsearch&lt;/b&gt;&lt;br&gt;Тексты материалов и lectures_ru_v1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="994" y="398" width="264" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="d4" value="&lt;b&gt;D4 · Neo4j и Redis&lt;/b&gt;&lt;br&gt;Граф университета и кэш студентов" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="1296" y="398" width="276" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="&lt;b&gt;E2&lt;/b&gt;&lt;br&gt;Docker&lt;br&gt;(db-migrate, tools/data-seeder)" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" vertex="1" parent="1">
+                    <mxGeometry x="394" y="656" width="260" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="p30" value="&lt;b&gt;3.0&lt;/b&gt;&lt;br&gt;Подготовка данных&lt;br&gt;и сверка 5 БД&lt;br&gt;(tools/data-seeder)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="1028" y="618" width="196" height="196" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1_10" value="Логин, запросы + JWT" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.32;exitPerimeter=0;entryX=0.02;entryY=0.35;entryPerimeter=0;" edge="1" source="e1" target="p10" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="10_e1" value="JWT, отчёты ЛР1–ЛР3" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.65;exitPerimeter=0;entryX=1;entryY=0.68;entryPerimeter=0;" edge="1" source="p10" target="e1" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d1_10" value="Логины и хэши" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="d1" target="p10" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="64" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="10_20" value="Параметры отчётов ЛР1–ЛР3" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.98;exitY=0.32;exitPerimeter=0;entryX=0.02;entryY=0.32;entryPerimeter=0;" edge="1" source="p10" target="p20" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="20_10" value="Готовые отчёты ЛР1–ЛР3 (JSON)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.6;exitPerimeter=0;entryX=0.98;entryY=0.6;entryPerimeter=0;" edge="1" source="p20" target="p10" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d2_20" value="Курсы, лекции, расписание,&lt;br&gt;посещаемость (+ fallback)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.18;entryY=0.88;entryPerimeter=0;" edge="1" source="d2" target="p20" parent="1">
+                    <mxGeometry x="-0.38" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="828" y="262"/>
+                        </Array>
+                        <mxPoint x="96" y="4" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d3_20" value="Полнотекстовый поиск ES&lt;br&gt;и тексты MongoDB" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="d3" target="p20" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="74" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d4_20" value="Граф Neo4j и&lt;br&gt;кэш студентов Redis" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.35;exitY=0;exitPerimeter=0;entryX=0.92;entryY=0.78;entryPerimeter=0;" edge="1" source="d4" target="p20" parent="1">
+                    <mxGeometry x="-0.35" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1393" y="243"/>
+                        </Array>
+                        <mxPoint x="-58" y="8" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="20_d4" value="Обновление кэша Redis" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.98;exitY=0.38;exitPerimeter=0;entryX=0.72;entryY=0;entryPerimeter=0;" edge="1" source="p20" target="d4" parent="1">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1495" y="167"/>
+                        </Array>
+                        <mxPoint x="0.0" y="-16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2_30" value="Миграции, SEED_* и режим" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.32;exitPerimeter=0;entryX=0.02;entryY=0.41;entryPerimeter=0;" edge="1" source="e2" target="p30" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="30_e2" value="Сводка seed / sync / verify" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.02;exitY=0.63;exitPerimeter=0;entryX=1;entryY=0.72;entryPerimeter=0;" edge="1" source="p30" target="e2" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="30_d2" value="Upsert данных (12 таблиц и партиций)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.06;exitY=0.26;exitPerimeter=0;entryX=0.32;entryY=1;entryPerimeter=0;" edge="1" source="p30" target="d2" parent="1">
+                    <mxGeometry x="-0.25" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="778" y="669"/>
+                        </Array>
+                        <mxPoint x="0.0" y="-16" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d2_30" value="Чтение БД для проекций&lt;br&gt;и сверки" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.74;exitY=1;exitPerimeter=0;entryX=0.22;entryY=0.09;entryPerimeter=0;" edge="1" source="d2" target="p30" parent="1">
+                    <mxGeometry x="-0.52" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="894" y="565"/>
+                            <mxPoint x="1071" y="565"/>
+                        </Array>
+                        <mxPoint x="-78" y="0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="30_d3" value="Тексты MongoDB;&lt;br&gt;сборка lectures_ru_v1" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.42;exitY=0.01;exitPerimeter=0;entryX=0.44;entryY=1;entryPerimeter=0;" edge="1" source="p30" target="d3" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="-74" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d3_30" value="Чтение текстов&lt;br&gt;и сверка" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.62;exitY=1;exitPerimeter=0;entryX=0.62;entryY=0.02;entryPerimeter=0;" edge="1" source="d3" target="p30" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="62" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="30_d4" value="Перенос на граф и&lt;br&gt;заполнение кэша заранее" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.98;exitY=0.36;exitPerimeter=0;entryX=0.68;entryY=1;entryPerimeter=0;" edge="1" source="p30" target="d4" parent="1">
+                    <mxGeometry x="-0.25" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1484" y="689"/>
+                        </Array>
+                        <mxPoint x="0.0" y="-22" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="d4_30" value="Сверка графа&lt;br&gt;и кэша" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.32;exitY=1;exitPerimeter=0;entryX=0.82;entryY=0.12;entryPerimeter=0;" edge="1" source="d4" target="p30" parent="1">
+                    <mxGeometry x="-0.1" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1384" y="565"/>
+                            <mxPoint x="1189" y="565"/>
+                        </Array>
+                        <mxPoint x="0.0" y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="dfd-level-2-lab1" name="2 - ЛР1 (report-service)">
+        <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="1680" pageHeight="730" math="0" shadow="0" background="#ffffff">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="DFD 2 — Отчёт ЛР1: топ-10 студентов с минимальной посещаемостью (report-service)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+                    <mxGeometry x="40" y="22" width="1600" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="mg" value="&lt;b&gt;D3.2 · MongoDB&lt;/b&gt;&lt;br&gt;lecture_material_contents" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="660" y="146" width="250" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="rd" value="&lt;b&gt;D4.2 · Redis&lt;/b&gt;&lt;br&gt;Кэш карточек student:id:*" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="1025" y="146" width="250" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;API Gateway&lt;br&gt;(запрос / ответ)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="44" y="320" width="174" height="174" as="geometry"/>
+                </mxCell>
+                <mxCell id="p211" value="&lt;b&gt;2.1.1&lt;/b&gt;&lt;br&gt;Найти лекции&lt;br&gt;по термину&lt;br&gt;или фразе" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="354" y="320" width="174" height="174" as="geometry"/>
+                </mxCell>
+                <mxCell id="p212" value="&lt;b&gt;2.1.2&lt;/b&gt;&lt;br&gt;Отобрать занятия,&lt;br&gt;материалы&lt;br&gt;и группы" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="698" y="320" width="174" height="174" as="geometry"/>
+                </mxCell>
+                <mxCell id="p213" value="&lt;b&gt;2.1.3&lt;/b&gt;&lt;br&gt;Загрузить&lt;br&gt;карточки&lt;br&gt;студентов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="1063" y="320" width="174" height="174" as="geometry"/>
+                </mxCell>
+                <mxCell id="p214" value="&lt;b&gt;2.1.4&lt;/b&gt;&lt;br&gt;Рассчитать&lt;br&gt;посещаемость&lt;br&gt;и топ-10" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+                    <mxGeometry x="1428" y="320" width="174" height="174" as="geometry"/>
+                </mxCell>
+                <mxCell id="es" value="&lt;b&gt;D3.1 · Elasticsearch&lt;/b&gt;&lt;br&gt;Индекс lectures_ru_v1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="311" y="616" width="260" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="pg" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;lectures, schedule, student_groups, students, партиции attendance" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" vertex="1" parent="1">
+                    <mxGeometry x="678" y="616" width="940" height="58" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw_in" value="Термин, период,&lt;br&gt;фильтры" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="gw" target="p211" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s12" value="ID найденных&lt;br&gt;лекций" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p211" target="p212" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s23" value="Завершённые занятия&lt;br&gt;и ID групп" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p212" target="p213" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s34" value="Карточки студентов,&lt;br&gt;группы и занятия" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" edge="1" source="p213" target="p214" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="0.0" y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="gw_out" value="Отчёт ЛР1: топ-10 студентов с минимальной посещаемостью (JSON)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="p214" target="gw" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1515" y="96"/>
+                            <mxPoint x="131" y="96"/>
+                        </Array>
+                        <mxPoint x="0.0" y="-14" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="es_211" value="ID лекций по термину / фразе" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="es" target="p211" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="114" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="mg_212" value="Тексты материалов" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" source="mg" target="p212" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="76" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rd_213" value="Карточки&lt;br&gt;(кэш)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.372;exitY=1;exitPerimeter=0;entryX=0.316;entryY=0.036;entryPerimeter=0;" edge="1" source="rd" target="p213" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="-46" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="213_rd" value="Обновление&lt;br&gt;кэша" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.684;exitY=0.036;exitPerimeter=0;entryX=0.628;entryY=1;entryPerimeter=0;" edge="1" source="p213" target="rd" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="52" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_212" value="Лекции, расписание&lt;br&gt;и группы (+ fallback ES)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.114;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p212" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="80" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_213" value="ID и карточки студентов&lt;br&gt;(fallback / промах кэша)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.502;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p213" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="96" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_214" value="Отметки посещаемости&lt;br&gt;(attendance)" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.89;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" edge="1" source="pg" target="p214" parent="1">
+                    <mxGeometry x="0.0" relative="1" as="geometry">
+                        <mxPoint x="-92" y="0.0" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="dfd-level-2-lab2" name="2 - ЛР2 (room-report)">
+        <mxGraphModel dx="1510" dy="895" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1540" pageHeight="640" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" value="DFD 2 — Отчёт ЛР2: требуемая вместимость аудиторий (room-report-service)" vertex="1">
+                    <mxGeometry height="40" width="1460" x="40" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;API Gateway&lt;br&gt;(запрос / ответ)" vertex="1">
+                    <mxGeometry height="174" width="174" x="44" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="p221" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.2.1&lt;/b&gt;&lt;br&gt;Проверить курс&lt;br&gt;и отобрать лекции&lt;br&gt;с требованиями" vertex="1">
+                    <mxGeometry height="174" width="174" x="430" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="p222" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.2.2&lt;/b&gt;&lt;br&gt;Найти группы&lt;br&gt;специальности и&lt;br&gt;активных студентов" vertex="1">
+                    <mxGeometry height="174" width="174" x="850" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="p223" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.2.3&lt;/b&gt;&lt;br&gt;Рассчитать места&lt;br&gt;и собрать&lt;br&gt;отчёт ЛР2" vertex="1">
+                    <mxGeometry height="174" width="174" x="1270" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="pg" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;lecture_courses, lectures (+ fallback Neo4j)" vertex="1">
+                    <mxGeometry height="58" width="330" x="352" y="526" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D4.1 · Neo4j&lt;/b&gt;&lt;br&gt;Граф групп, студентов и расписания" vertex="1">
+                    <mxGeometry height="58" width="330" x="772" y="526" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw_in" edge="1" parent="1" source="gw" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p221" value="ID курса, семестр,&lt;br&gt;курс, год, фильтр">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s12" edge="1" parent="1" source="p221" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p222" value="ID специальности, год набора&lt;br&gt;и отобранные лекции">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s23" edge="1" parent="1" source="p222" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p223" value="Курс, лекции, группы и&lt;br&gt;число активных студентов">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="gw_out" edge="1" parent="1" source="p223" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="gw" value="Отчёт ЛР2: лекции, технические требования и требуемая вместимость (JSON)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1357" y="108"/>
+                            <mxPoint x="131" y="108"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_221" edge="1" parent="1" source="pg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" target="p221" value="Карточка курса и лекции&lt;br&gt;с тех. требованиями">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="96" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n4_222" edge="1" parent="1" source="n4" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" target="p222" value="Группы специальности и&lt;br&gt;число активных студентов">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="94" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="dfd-level-2-lab3" name="2 - ЛР3 (group-hours)">
+        <mxGraphModel dx="1645" dy="975" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="730" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" value="DFD 2 — Отчёт ЛР3: плановые и посещённые часы группы (group-hours-report-service)" vertex="1">
+                    <mxGeometry height="40" width="1600" x="40" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="rd" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D4.2 · Redis&lt;/b&gt;&lt;br&gt;Кэш карточек student:id:*" vertex="1">
+                    <mxGeometry height="58" width="250" x="660" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;1.0&lt;/b&gt;&lt;br&gt;API Gateway&lt;br&gt;(запрос / ответ)" vertex="1">
+                    <mxGeometry height="174" width="174" x="44" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p231" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.3.1&lt;/b&gt;&lt;br&gt;Выбрать группу,&lt;br&gt;её студентов и&lt;br&gt;расписание" vertex="1">
+                    <mxGeometry height="174" width="174" x="354" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p232" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.3.2&lt;/b&gt;&lt;br&gt;Загрузить&lt;br&gt;карточки&lt;br&gt;студентов" vertex="1">
+                    <mxGeometry height="174" width="174" x="698" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p233" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.3.3&lt;/b&gt;&lt;br&gt;Отобрать курсы,&lt;br&gt;лекции с тегом&lt;br&gt;и посещаемость" vertex="1">
+                    <mxGeometry height="174" width="174" x="1063" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p234" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;2.3.4&lt;/b&gt;&lt;br&gt;Рассчитать плановые&lt;br&gt;и посещённые часы&lt;br&gt;(по 2 ч)" vertex="1">
+                    <mxGeometry height="174" width="174" x="1428" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D4.1 · Neo4j&lt;/b&gt;&lt;br&gt;Граф групп, студентов и расписания" vertex="1">
+                    <mxGeometry height="58" width="310" x="286" y="616" as="geometry"/>
+                </mxCell>
+                <mxCell id="pg" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;students, lecture_courses, lectures.tags, партиции attendance" vertex="1">
+                    <mxGeometry height="58" width="590" x="678" y="616" as="geometry"/>
+                </mxCell>
+                <mxCell id="gw_in" edge="1" parent="1" source="gw" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p231" value="ID группы, тег&lt;br&gt;дисциплины, дата">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s12" edge="1" parent="1" source="p231" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p232" value="Группа, её студенты&lt;br&gt;и расписание занятий">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s23" edge="1" parent="1" source="p232" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p233" value="Карточки студентов,&lt;br&gt;специальность и занятия">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s34" edge="1" parent="1" source="p233" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p234" value="Студенты, курсы, лекции&lt;br&gt;и отметки присутствия">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="gw_out" edge="1" parent="1" source="p234" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="gw" value="Отчёт ЛР3: плановые (всего и на дату отчёта) и фактически посещённые часы (по 2 ч, JSON)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1515" y="96"/>
+                            <mxPoint x="131" y="96"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="n4_231" edge="1" parent="1" source="n4" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" target="p231" value="Группа, её студенты&lt;br&gt;и расписание занятий">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="86" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rd_232" edge="1" parent="1" source="rd" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.372;exitY=1;exitPerimeter=0;entryX=0.316;entryY=0.036;entryPerimeter=0;" target="p232" value="Карточки&lt;br&gt;(кэш)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-46" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="232_rd" edge="1" parent="1" source="p232" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.684;exitY=0.036;exitPerimeter=0;entryX=0.628;entryY=1;entryPerimeter=0;" target="rd" value="Обновление&lt;br&gt;кэша">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="52" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_232" edge="1" parent="1" source="pg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.181;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" target="p232" value="Карточки при промахе&lt;br&gt;/ отказе кэша">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="74" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_233" edge="1" parent="1" source="pg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.8;exitY=0;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;" target="p233" value="Курсы, лекции с тегом&lt;br&gt;и отметки attendance">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="96" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="dfd-level-2-seeder" name="2 - Подготовка данных">
+        <mxGraphModel dx="1837" dy="1088" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1860" pageHeight="840" background="#ffffff" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontFamily=Arial;fontColor=#202020;fontSize=24;fontStyle=1;" value="DFD 2 — Подготовка данных: миграции, генерация, синхронизация и проверка 5 БД (процесс 3.0)" vertex="1">
+                    <mxGeometry height="40" width="1780" x="40" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="pg" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D2 · PostgreSQL (university_db)&lt;/b&gt;&lt;br&gt;12 таблиц, физические FK и партиции attendance" vertex="1">
+                    <mxGeometry height="58" width="1210" x="430" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" parent="1" style="shape=rectangle;rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;" value="&lt;b&gt;E2&lt;/b&gt;&lt;br&gt;Docker&lt;br&gt;(db-migrate,&lt;br&gt;tools/data-seeder)" vertex="1">
+                    <mxGeometry height="120" width="200" x="44" y="347" as="geometry"/>
+                </mxCell>
+                <mxCell id="p31" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;3.1&lt;/b&gt;&lt;br&gt;Применить&lt;br&gt;миграции схемы&lt;br&gt;(db-migrate)" vertex="1">
+                    <mxGeometry height="174" width="174" x="406" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;3.2&lt;/b&gt;&lt;br&gt;Upsert данных&lt;br&gt;в эталонные БД&lt;br&gt;(PG + MongoDB)" vertex="1">
+                    <mxGeometry height="174" width="174" x="736" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p33" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;3.3&lt;/b&gt;&lt;br&gt;Построить&lt;br&gt;проекции&lt;br&gt;(ES, Neo4j, Redis)" vertex="1">
+                    <mxGeometry height="174" width="174" x="1136" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="p34" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=15;spacingLeft=10;spacingRight=10;" value="&lt;b&gt;3.4&lt;/b&gt;&lt;br&gt;Проверить&lt;br&gt;согласованность&lt;br&gt;всех 5 БД" vertex="1">
+                    <mxGeometry height="174" width="174" x="1590" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="mg" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D3.2 · MongoDB&lt;/b&gt;&lt;br&gt;192 документа content_text" vertex="1">
+                    <mxGeometry height="58" width="220" x="645" y="616" as="geometry"/>
+                </mxCell>
+                <mxCell id="es" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D3.1 · Elasticsearch&lt;/b&gt;&lt;br&gt;lectures_ru_v1 (288 док.)" vertex="1">
+                    <mxGeometry height="58" width="220" x="889" y="616" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D4.1 · Neo4j&lt;/b&gt;&lt;br&gt;1464 узла и 1496 связей" vertex="1">
+                    <mxGeometry height="58" width="220" x="1133" y="616" as="geometry"/>
+                </mxCell>
+                <mxCell id="rd" parent="1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#202020;strokeWidth=1.4;fontFamily=Arial;fontColor=#202020;fontSize=14;" value="&lt;b&gt;D4.2 · Redis&lt;/b&gt;&lt;br&gt;1000 карточек (id / card)" vertex="1">
+                    <mxGeometry height="58" width="210" x="1369" y="616" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2_31" edge="1" parent="1" source="e2" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p31" value="SEED_* и команда&lt;br&gt;(seed / sync / verify)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g12" edge="1" parent="1" source="p31" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p32" value="Готовая схема&lt;br&gt;и SeedConfig">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g23" edge="1" parent="1" source="p32" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p33" value="Источник истины&lt;br&gt;обновлён">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="g34" edge="1" parent="1" source="p33" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;" target="p34" value="Проекции&lt;br&gt;синхронизированы">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-24" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="p34_e2" edge="1" parent="1" source="p34" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.74;exitY=0.06;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="e2" value="Сводка проверки согласованности (OK / ошибка)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1719" y="96"/>
+                            <mxPoint x="144" y="96"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="m_pg" edge="1" parent="1" source="p31" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.052;entryY=1;entryPerimeter=0;" target="pg" value="Создаёт таблицы,&lt;br&gt;FK, партиции">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="74" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s_pg" edge="1" parent="1" source="p32" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitPerimeter=0;entryX=0.325;entryY=1;entryPerimeter=0;" target="pg" value="Upsert данных&lt;br&gt;(12 таблиц и партиций)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="86" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_sync" edge="1" parent="1" source="pg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.655;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="p33" value="Чтение БД&lt;br&gt;для проекций">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="76" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="pg_ver" edge="1" parent="1" source="pg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.985;exitY=1;exitPerimeter=0;entryX=0.18;entryY=0.11;entryPerimeter=0;" target="p34" value="Чтение БД&lt;br&gt;для сверки">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-62" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="s_mg" edge="1" parent="1" source="p32" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.38;exitY=0.98;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="mg" value="Запись текстов&lt;br&gt;(192 документа)">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="-64" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="mg_sync" edge="1" parent="1" source="mg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.82;exitY=0;exitPerimeter=0;entryX=0.12;entryY=0.82;entryPerimeter=0;" target="p33" value="Чтение текстов">
+                    <mxGeometry relative="1" x="-0.1" as="geometry">
+                        <mxPoint y="-14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="822" y="540"/>
+                            <mxPoint x="1157" y="540"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sync_es" edge="1" parent="1" source="p33" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.3;exitY=0.95;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="es" value="Очищает и заново&lt;br&gt;собирает lectures_ru_v1">
+                    <mxGeometry relative="1" x="0.1" as="geometry">
+                        <mxPoint y="-20" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1188" y="565"/>
+                            <mxPoint x="999" y="565"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sync_n4" edge="1" parent="1" source="p33" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.55;exitY=0.99;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="n4" value="Перенос структуры&lt;br&gt;на граф">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="68" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="sync_rd" edge="1" parent="1" source="p33" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.92;exitY=0.78;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" target="rd" value="Заполнение кэша&lt;br&gt;студентов заранее">
+                    <mxGeometry relative="1" x="-0.2" as="geometry">
+                        <mxPoint y="-22" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1474" y="456"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ver_rd" edge="1" parent="1" source="rd" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.26;entryY=0.94;entryPerimeter=0;" target="p34" value="Сверка Redis">
+                    <mxGeometry relative="1" x="-0.5" as="geometry">
+                        <mxPoint y="14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1474" y="706"/>
+                            <mxPoint x="1635" y="706"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ver_n4" edge="1" parent="1" source="n4" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.46;entryY=0.99;entryPerimeter=0;" target="p34" value="Сверка Neo4j">
+                    <mxGeometry relative="1" x="-0.3" as="geometry">
+                        <mxPoint y="14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="1243" y="736"/>
+                            <mxPoint x="1670" y="736"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ver_es" edge="1" parent="1" source="es" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.66;entryY=0.97;entryPerimeter=0;" target="p34" value="Сверка Elasticsearch">
+                    <mxGeometry relative="1" x="-0.2" as="geometry">
+                        <mxPoint y="14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="999" y="766"/>
+                            <mxPoint x="1705" y="766"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ver_mg" edge="1" parent="1" source="mg" style="noEdgeStyle=1;rounded=0;html=1;startArrow=none;endArrow=classic;endFill=1;endSize=8;strokeWidth=1.3;strokeColor=#202020;fontFamily=Arial;fontColor=#202020;fontSize=13;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.84;entryY=0.88;entryPerimeter=0;" target="p34" value="Сверка MongoDB">
+                    <mxGeometry relative="1" x="-0.2" as="geometry">
+                        <mxPoint y="14" as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="755" y="796"/>
+                            <mxPoint x="1736" y="796"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>

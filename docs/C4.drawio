@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e" compressed="false" pages="7">
     <diagram id="c4-l1-context" name="C1 - Контекст">
-        <mxGraphModel dx="841" dy="607" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1040" pageHeight="560" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1102" dy="653" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1040" pageHeight="560" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -222,7 +222,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="c4-l2-seed" name="C2 - Подготовка данных">
-        <mxGraphModel dx="978" dy="706" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="910" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1450" dy="859" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="910" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -353,7 +353,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="c4-l3-gateway" name="C3 - Gateway">
-        <mxGraphModel dx="934" dy="674" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1500" pageHeight="840" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1475" dy="1065" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1500" pageHeight="840" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -484,7 +484,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="c4-l3-lab1" name="C3 - ЛР1 (report-service)">
-        <mxGraphModel dx="895" dy="646" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="930" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1450" dy="859" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="930" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -615,7 +615,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="c4-l3-lab2" name="C3 - ЛР2 (room-report)">
-        <mxGraphModel dx="765" dy="552" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="760" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1450" dy="859" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="760" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -701,7 +701,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="c4-l3-lab3" name="C3 - ЛР3 (group-hours)">
-        <mxGraphModel dx="765" dy="552" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="860" background="#FFFFFF" math="0" shadow="0">
+        <mxGraphModel dx="1450" dy="859" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1480" pageHeight="860" background="#FFFFFF" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>

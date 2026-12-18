@@ -97,6 +97,64 @@ PATRONYMICS = (
     "Сергеевич",
 )
 
+GROUP_PREFIXES = ("БСБО", "БАСО", "БИСО", "ББПО")
+
+_TRANSLIT_MAP = {
+    "а": "a",
+    "б": "b",
+    "в": "v",
+    "г": "g",
+    "д": "d",
+    "е": "e",
+    "ё": "e",
+    "ж": "zh",
+    "з": "z",
+    "и": "i",
+    "й": "y",
+    "к": "k",
+    "л": "l",
+    "м": "m",
+    "н": "n",
+    "о": "o",
+    "п": "p",
+    "р": "r",
+    "с": "s",
+    "т": "t",
+    "у": "u",
+    "ф": "f",
+    "х": "kh",
+    "ц": "ts",
+    "ч": "ch",
+    "ш": "sh",
+    "щ": "shch",
+    "ъ": "",
+    "ы": "y",
+    "ь": "",
+    "э": "e",
+    "ю": "yu",
+    "я": "ya",
+}
+
+
+def transliterate_ru(text: str) -> str:
+    return "".join(_TRANSLIT_MAP.get(ch, ch) for ch in text.lower())
+
+
+def build_student_email(
+    last_name: str,
+    first_name: str,
+    patronymic: str,
+    email_counts: dict[str, int],
+) -> str:
+    last_lat = transliterate_ru(last_name)
+    first_init = transliterate_ru(first_name[0])[:1]
+    patr_init = transliterate_ru(patronymic[0])[:1]
+    base_local = f"{last_lat}.{first_init}.{patr_init}"
+    count = email_counts.get(base_local, 0) + 1
+    email_counts[base_local] = count
+    local_part = base_local if count == 1 else f"{base_local}{count}"
+    return f"{local_part}@edu.mirea.ru"
+
 
 @dataclass(frozen=True)
 class LessonTopic:
@@ -633,14 +691,18 @@ class UnifiedDataSeeder:
             for u_idx, s_id, d_id, _ in specialties_meta:
                 specs_by_u.setdefault(u_idx, []).append((s_id, d_id))
 
-            groups_meta: list[tuple[int, int, UUID, UUID]] = []
+            groups_meta: list[tuple[int, int, UUID, UUID, int]] = []
             for u_idx in range(self.config.university_count):
                 u_students = self.config.students_per_university(u_idx)
                 g_count = math.ceil(u_students / self.config.group_size)
                 u_specs = specs_by_u[u_idx]
+                enrollment_year = 2023 + (u_idx % 4)
+                year_short = enrollment_year % 100
                 for g_idx in range(g_count):
                     s_id, d_id = u_specs[g_idx % len(u_specs)]
-                    g_name = f"SEED-U{u_idx + 1}-G{g_idx + 1:02d}"
+                    prefix = GROUP_PREFIXES[g_idx % len(GROUP_PREFIXES)]
+                    group_no = (g_idx // len(GROUP_PREFIXES)) + 1 + (u_idx // 4) * 20
+                    g_name = f"{prefix}-{group_no:02d}-{year_short:02d}"
                     g_id = deterministic_id(f"group:{g_name}")
                     await session.execute(
                         pg_insert(StudentGroup)
@@ -649,7 +711,7 @@ class UnifiedDataSeeder:
                             specialty_id=s_id,
                             department_id=d_id,
                             name=g_name,
-                            enrollment_year=2026,
+                            enrollment_year=enrollment_year,
                             curator=f"Куратор {g_name}",
                             created_at=now,
                             updated_at=now,
@@ -660,40 +722,47 @@ class UnifiedDataSeeder:
                         select(StudentGroup.id).where(StudentGroup.name == g_name)
                     )
                     assert actual_g_id is not None
-                    groups_meta.append((u_idx, g_idx, actual_g_id, s_id))
+                    groups_meta.append((u_idx, g_idx, actual_g_id, s_id, enrollment_year))
 
             # 3. Students
             students_by_group: dict[UUID, list[tuple[UUID, int]]] = {}
+            email_counts: dict[str, int] = {}
             student_num = 0
-            for u_idx, g_idx, g_id, _ in groups_meta:
+            for u_idx, g_idx, g_id, _, enrollment_year in groups_meta:
                 u_students = self.config.students_per_university(u_idx)
                 first_student = g_idx * self.config.group_size
                 count_in_group = min(
                     self.config.group_size, u_students - first_student
                 )
                 students_by_group[g_id] = []
+                year_short = enrollment_year % 100
                 for _ in range(count_in_group):
                     student_num += 1
-                    email = f"seed.student.{student_num:04d}@example.edu"
-                    card = f"SEED-{student_num:06d}"
+                    first_name = FIRST_NAMES[(student_num - 1) % len(FIRST_NAMES)]
+                    last_name = LAST_NAMES[
+                        ((student_num - 1) // len(FIRST_NAMES)) % len(LAST_NAMES)
+                    ]
+                    patronymic = PATRONYMICS[
+                        ((student_num - 1) // (len(FIRST_NAMES) * len(LAST_NAMES)))
+                        % len(PATRONYMICS)
+                    ]
+                    email = build_student_email(
+                        last_name, first_name, patronymic, email_counts
+                    )
+                    card = f"{year_short:02d}Б{student_num:04d}"
                     st_id = deterministic_id(f"student:{email}")
                     await session.execute(
                         pg_insert(Student)
                         .values(
                             id=st_id,
                             group_id=g_id,
-                            first_name=FIRST_NAMES[(student_num - 1) % len(FIRST_NAMES)],
-                            last_name=LAST_NAMES[
-                                ((student_num - 1) // len(FIRST_NAMES))
-                                % len(LAST_NAMES)
-                            ],
-                            patronymic=PATRONYMICS[
-                                (student_num - 1) % len(PATRONYMICS)
-                            ],
+                            first_name=first_name,
+                            last_name=last_name,
+                            patronymic=patronymic,
                             email=email,
                             phone=f"+7999{student_num:07d}",
                             student_card_number=card,
-                            enrollment_date=date(2026, 9, 1),
+                            enrollment_date=date(enrollment_year, 9, 1),
                             status="active",
                             created_at=now,
                             updated_at=now,
@@ -715,7 +784,7 @@ class UnifiedDataSeeder:
             weeks_needed: set[date] = set()
             first_schedule_per_week: dict[tuple[UUID, int], tuple[UUID, date, date]] = {}
 
-            for _u_idx, g_idx, g_id, s_id in groups_meta:
+            for _u_idx, g_idx, g_id, s_id, _ in groups_meta:
                 spec_lectures = lecture_ids_by_specialty[s_id]
                 for w_idx in range(self.config.week_count):
                     week_start = self.config.start_date + timedelta(weeks=w_idx)
@@ -768,7 +837,7 @@ class UnifiedDataSeeder:
         # 5. Attendance rows (idempotent upsert into weekly partitions)
         async with self.session_factory() as session:
             batch_rows: list[dict[str, Any]] = []
-            for _u_idx, _g_idx, g_id, _s_id in groups_meta:
+            for _u_idx, _g_idx, g_id, _s_id, _ in groups_meta:
                 for w_idx in range(self.config.week_count):
                     sc_id, sched_date, week_start = first_schedule_per_week[
                         (g_id, w_idx)
@@ -1103,10 +1172,10 @@ class UnifiedDataSeeder:
                 select(func.max(group_counts_subq.c.cnt))
             )
             sample_student = await session.scalar(
-                select(Student).where(Student.student_card_number == "SEED-000001")
+                select(Student).where(Student.student_card_number == "23Б0001")
             )
             sample_group = await session.scalar(
-                select(StudentGroup).where(StudentGroup.name == "SEED-U1-G01")
+                select(StudentGroup).where(StudentGroup.name == "БСБО-01-23")
             )
 
         expected_pg = {
@@ -1200,9 +1269,10 @@ class UnifiedDataSeeder:
 
         # Redis verification
         if sample_student is not None:
-            cached_by_card = await self.redis.get_by_card("SEED-000001")
+            card_num = sample_student.student_card_number or "23Б0001"
+            cached_by_card = await self.redis.get_by_card(card_num)
             if cached_by_card is None or cached_by_card.get("id") != str(sample_student.id):
-                raise RuntimeError("Redis student:card:SEED-000001 cache mismatch")
+                raise RuntimeError(f"Redis student:card:{card_num} cache mismatch")
             cached_by_id = await self.redis.get_many_by_ids([sample_student.id])
             if str(sample_student.id) not in cached_by_id:
                 raise RuntimeError("Redis student:id cache mismatch")

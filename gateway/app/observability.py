@@ -65,11 +65,27 @@ class GatewayJsonLogFormatter(logging.Formatter):
         return json.dumps(payload, ensure_ascii=False, default=str)
 
 
+class GatewayPrettyLogFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
+        ts = datetime.fromtimestamp(record.created, tz=UTC).strftime("%d-%m-%Y %H:%M:%S")
+        req_id = get_request_id()
+        req_part = f" | req={req_id}" if req_id else ""
+        line = f"{ts} | {record.levelname:<5} | gateway{req_part} | {record.getMessage()}"
+        if record.exc_info:
+            line += "\n" + self.formatException(record.exc_info)
+        return line
+
+
 def configure_gateway_logging() -> None:
     level_name = os.getenv("LOG_LEVEL", "INFO").upper()
     level = getattr(logging, level_name, logging.INFO)
+    log_format = os.getenv("LOG_FORMAT", "pretty").lower()
     root = logging.getLogger()
-    formatter = GatewayJsonLogFormatter()
+    formatter: logging.Formatter = (
+        GatewayJsonLogFormatter()
+        if log_format == "json"
+        else GatewayPrettyLogFormatter()
+    )
     if not root.handlers:
         stream_handler = logging.StreamHandler()
         stream_handler.setFormatter(formatter)

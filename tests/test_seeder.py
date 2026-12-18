@@ -51,3 +51,46 @@ def test_deterministic_ids_tags_and_materials() -> None:
     assert "нормализация" in mats[0]["content_text"].lower()
     assert mats[0]["metadata"]["material_number"] == 1
     assert mats[1]["metadata"]["material_number"] == 2
+
+
+def test_mirea_email_and_group_prefixes() -> None:
+    seeder = _load_seeder()
+    assert seeder.GROUP_PREFIXES == ("БСБО", "БАСО", "БИСО", "ББПО")
+    counts: dict[str, int] = {}
+    assert (
+        seeder.build_student_email("Иванов", "Александр", "Иванович", counts)
+        == "ivanov.a.i@edu.mirea.ru"
+    )
+    assert (
+        seeder.build_student_email("Иванов", "Анна", "Иванович", counts)
+        == "ivanov.a.i2@edu.mirea.ru"
+    )
+
+
+def test_dmy_date_format_and_no_fallback_in_openapi() -> None:
+    import pytest
+    from shared.http_common import format_date, parse_dmy_date
+
+    assert parse_dmy_date("01-09-2026") == date(2026, 9, 1)
+    assert format_date(date(2026, 9, 1)) == "01-09-2026"
+    with pytest.raises(ValueError):
+        parse_dmy_date("2026-09-01")
+
+    service_paths = [
+        ("report_svc_openapi", ROOT / "services/report-service/app/main.py"),
+        ("room_svc_openapi", ROOT / "services/room-report-service/app/main.py"),
+        ("group_svc_openapi", ROOT / "services/group-hours-report-service/app/main.py"),
+    ]
+    for mod_name, path in service_paths:
+        spec = importlib.util.spec_from_file_location(mod_name, path)
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[mod_name] = mod
+        spec.loader.exec_module(mod)
+        schema = mod.app.openapi()
+        for tag in schema.get("tags", []):
+            assert "fallback" not in tag.get("description", "").lower()
+        for methods in schema.get("paths", {}).values():
+            for op in methods.values():
+                assert "fallback" not in op.get("summary", "").lower()
+                assert "fallback" not in op.get("description", "").lower()

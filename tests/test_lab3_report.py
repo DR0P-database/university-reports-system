@@ -241,7 +241,7 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
             params={
                 "group_id": str(grp_id),
                 "discipline_tag": "специальная-дисциплина",
-                "as_of_date": "2026-09-07",
+                "as_of_date": "07-09-2026",
             },
         )
         assert res.status_code == 200
@@ -409,7 +409,7 @@ def test_lab3_fallbacks_to_postgresql_when_neo4j_down() -> None:
             params={
                 "group_id": str(grp_id),
                 "discipline_tag": "специальная-дисциплина",
-                "as_of_date": "2026-09-07",
+                "as_of_date": "07-09-2026",
             },
         )
         assert res.status_code == 200

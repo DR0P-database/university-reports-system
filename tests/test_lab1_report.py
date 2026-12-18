@@ -242,8 +242,8 @@ def test_lab1_primary_path_uses_es_mongo_pg_redis_and_ranks_top10() -> None:
             "/api/v1/reports/lowest-attendance",
             params={
                 "term": "нормализация",
-                "date_from": "2026-09-01",
-                "date_to": "2026-09-30",
+                "date_from": "01-09-2026",
+                "date_to": "30-09-2026",
             },
         )
         assert res.status_code == 200
@@ -279,7 +279,7 @@ def test_lab1_primary_path_uses_es_mongo_pg_redis_and_ranks_top10() -> None:
         # Invalid date range -> 422
         bad = client.get(
             "/api/v1/reports/lowest-attendance",
-            params={"term": "x", "date_from": "2026-10-01", "date_to": "2026-09-01"},
+            params={"term": "x", "date_from": "01-10-2026", "date_to": "01-09-2026"},
         )
         assert bad.status_code == 422
 
@@ -390,8 +390,8 @@ def test_lab1_fallbacks_to_postgresql_when_es_and_redis_are_down() -> None:
             params={
                 "term": "нормализация форма",
                 "search_mode": "words",
-                "date_from": "2026-09-01",
-                "date_to": "2026-09-30",
+                "date_from": "01-09-2026",
+                "date_to": "30-09-2026",
             },
         )
         assert res.status_code == 200
@@ -418,8 +418,8 @@ def test_lab1_returns_503_when_postgresql_down_or_week_mismatched() -> None:
             "/api/v1/reports/lowest-attendance",
             params={
                 "term": "нормализация",
-                "date_from": "2026-09-01",
-                "date_to": "2026-09-30",
+                "date_from": "01-09-2026",
+                "date_to": "30-09-2026",
             },
         )
         assert res.status_code == 503

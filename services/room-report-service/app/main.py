@@ -15,8 +15,10 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from shared.db import check_postgres_health, create_engine_and_sessionmaker
 from shared.http_common import (
+    DMYDateOut,
     dependency_error,
     install_common_handlers,
+    parse_date_flex,
     serialize_course,
     serialize_group,
     serialize_lecture,
@@ -56,8 +58,8 @@ class RoomReport(BaseModel):
 class ScheduledCourseItem(BaseModel):
     course: dict[str, Any]
     scheduled_lesson_count: int
-    first_date: date
-    last_date: date
+    first_date: DMYDateOut
+    last_date: DMYDateOut
 
 
 class ScheduledCourses(BaseModel):
@@ -86,7 +88,7 @@ app = FastAPI(
             "name": "Лабораторная 2",
             "description": (
                 "Расчёт вместимости аудитории по курсу и подбор курсов по расписанию. "
-                "Прямые запросы к PostgreSQL и Neo4j с fallback на PostgreSQL."
+                "Прямые запросы к PostgreSQL и Neo4j."
             ),
         }
     ],
@@ -163,8 +165,7 @@ async def _fallback_schedules_in_year_pg(
     summary="Необходимая вместимость аудитории для занятий предмета",
     description=(
         "Читает курс и занятия с непустыми техническими требованиями из PostgreSQL, "
-        "а состав групп и активных слушателей специальности — через обход графа Neo4j "
-        "(с автоматическим fallback на PostgreSQL при недоступности Neo4j)."
+        "а состав групп и активных слушателей специальности — через обход графа Neo4j."
     ),
 )
 async def capacity(
@@ -318,7 +319,7 @@ async def capacity(
     summary="Предметы, занятия которых назначены в выбранном году",
     description=(
         "Читает не отменённые занятия за календарный год из графа Neo4j "
-        "(при недоступности — fallback на PostgreSQL) и сопоставляет их с курсами в PostgreSQL."
+        "и сопоставляет их с курсами в PostgreSQL."
     ),
 )
 async def scheduled_courses(
@@ -442,7 +443,7 @@ async def scheduled_courses(
             cid = lecture_to_course.get(str(row["lecture_id"]))
             if cid is not None and str(cid) in courses:
                 dates_by_course[str(cid)].append(
-                    date.fromisoformat(str(row["scheduled_date"]))
+                    parse_date_flex(row["scheduled_date"])
                 )
 
         result = [

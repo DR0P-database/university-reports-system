@@ -16,8 +16,11 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from shared.db import check_postgres_health, create_engine_and_sessionmaker
 from shared.http_common import (
+    DMYDate,
+    DMYDateOut,
     dependency_error,
     install_common_handlers,
+    parse_date_flex,
     serialize_course,
     serialize_group,
     serialize_schedule,
@@ -49,7 +52,7 @@ class HoursItem(BaseModel):
 class GroupHoursReport(BaseModel):
     group: dict[str, Any]
     discipline_tag: str
-    as_of_date: date
+    as_of_date: DMYDateOut
     timezone: str
     academic_hours_per_lecture: int = 2
     items: list[HoursItem]
@@ -85,8 +88,7 @@ app = FastAPI(
             "name": "Лабораторная 3",
             "description": (
                 "Запланированные и посещённые академические часы по каждому студенту "
-                "группы и каждой учебной дисциплине. Прямые запросы к Neo4j, Redis и PostgreSQL "
-                "с автоматическим fallback на PostgreSQL."
+                "группы и каждой учебной дисциплине. Прямые запросы к Neo4j, Redis и PostgreSQL."
             ),
         }
     ],
@@ -222,8 +224,8 @@ async def _hydrate_students_cache_aside(
     "/api/v1/reports/groups",
     response_model=GroupListResponse,
     tags=["Лабораторная 3"],
-    summary="Список учебных групп (Neo4j + fallback PostgreSQL)",
-    description="Возвращает список групп из Neo4j (или из PostgreSQL при недоступности Neo4j).",
+    summary="Список учебных групп",
+    description="Возвращает список учебных групп из графа Neo4j.",
 )
 async def list_groups(
     request: Request,
@@ -282,9 +284,8 @@ async def list_groups(
     tags=["Лабораторная 3"],
     summary="План и посещённые часы по студентам группы и предметам",
     description=(
-        "Читает группу, студентов и расписание через обход графа Neo4j "
-        "(при недоступности — fallback на PostgreSQL), гидратирует карточки студентов "
-        "через Redis cache-aside (fallback на PostgreSQL), загружает курсы, "
+        "Читает группу, студентов и расписание через обход графа Neo4j, "
+        "загружает карточки студентов через Redis, курсы, "
         "лекции с тегами и партиционированную посещаемость из PostgreSQL."
     ),
 )
@@ -292,9 +293,9 @@ async def group_hours(
     request: Request,
     response: Response,
     group_id: UUID = Query(..., description="UUID группы из GET /api/v1/reports/groups"),
-    as_of_date: date | None = Query(
+    as_of_date: DMYDate | None = Query(
         None,
-        description="Дата отчёта включительно (ГГГГ-ММ-ДД). Без параметра — сегодня в часовом поясе отчёта.",
+        description="Дата отчёта включительно (ДД-ММ-ГГГГ). Без параметра — сегодня в часовом поясе отчёта.",
     ),
     discipline_tag: str = Query(
         ...,
@@ -437,17 +438,21 @@ async def group_hours(
         for row in schedules
         if row.get("status") != "cancelled" and str(row["lecture_id"]) in lectures
     }
+    lesson_dates: dict[str, date] = {
+        key: parse_date_flex(row["scheduled_date"]) for key, row in lessons.items()
+    }
     completed = {
         key: row
         for key, row in lessons.items()
         if row.get("status") == "completed"
-        and datetime.fromisoformat(f"{row['scheduled_date']}T{row['end_time']}")
+        and datetime.combine(
+            lesson_dates[key], time.fromisoformat(str(row["end_time"]))
+        )
         <= cutoff
     }
     weeks: dict[str, date] = {
-        key: date.fromisoformat(str(row["scheduled_date"]))
-        - timedelta(days=date.fromisoformat(str(row["scheduled_date"])).weekday())
-        for key, row in completed.items()
+        key: lesson_dates[key] - timedelta(days=lesson_dates[key].weekday())
+        for key in completed
     }
 
     # 4. PostgreSQL: weekly partitioned attendance with partition pruning
@@ -507,12 +512,11 @@ async def group_hours(
         rows_in=len(students) * len(courses),
     ) as matrix_step:
         items: list[HoursItem] = []
-        report_date_iso = report_date.isoformat()
         for student in sorted(
             students,
             key=lambda row: (row["last_name"], row["first_name"], str(row["id"])),
         ):
-            enrollment_iso = str(student["enrollment_date"])
+            enrollment_dt = parse_date_flex(student["enrollment_date"])
             for course in sorted(
                 courses, key=lambda row: (row["name"], str(row["id"]))
             ):
@@ -521,7 +525,7 @@ async def group_hours(
                     key
                     for key, row in lessons.items()
                     if str(lectures[str(row["lecture_id"])].course_id) == course_id_str
-                    and str(row["scheduled_date"]) >= enrollment_iso
+                    and lesson_dates[key] >= enrollment_dt
                 }
                 items.append(
                     HoursItem(
@@ -529,10 +533,7 @@ async def group_hours(
                         course=course,
                         planned_hours=2 * len(relevant),
                         planned_hours_to_date=2
-                        * sum(
-                            str(lessons[key]["scheduled_date"]) <= report_date_iso
-                            for key in relevant
-                        ),
+                        * sum(lesson_dates[key] <= report_date for key in relevant),
                         attended_hours=2
                         * sum((key, str(student["id"])) in present for key in relevant),
                     )

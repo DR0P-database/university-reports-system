@@ -8,7 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
 from fractions import Fraction
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
@@ -19,8 +19,12 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from shared.db import check_postgres_health, create_engine_and_sessionmaker
 from shared.http_common import (
+    DMYDate,
+    DMYDateOut,
+    DMYDateTimeOut,
     dependency_error,
     install_common_handlers,
+    parse_date_flex,
     serialize_group,
     serialize_material,
     serialize_student,
@@ -55,10 +59,10 @@ class StudentCard(BaseModel):
     email: str | None = None
     phone: str | None = None
     student_card_number: str | None = None
-    enrollment_date: date
+    enrollment_date: DMYDateOut
     status: str
-    created_at: datetime
-    updated_at: datetime
+    created_at: DMYDateTimeOut
+    updated_at: DMYDateTimeOut
 
 
 class GroupCard(BaseModel):
@@ -68,8 +72,8 @@ class GroupCard(BaseModel):
     department_id: UUID
     enrollment_year: int
     curator: str | None = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: DMYDateTimeOut
+    updated_at: DMYDateTimeOut
 
 
 class ReportItem(BaseModel):
@@ -83,8 +87,8 @@ class ReportItem(BaseModel):
 class AttendanceReport(BaseModel):
     term: str
     search_mode: Literal["phrase", "words"]
-    date_from: date
-    date_to: date
+    date_from: DMYDateOut
+    date_to: DMYDateOut
     timezone: str
     items: list[ReportItem] = Field(max_length=10)
 
@@ -97,8 +101,8 @@ class MaterialItem(BaseModel):
     file_url: str | None = None
     content_text: str | None = None
     metadata_json: dict[str, Any] = Field(default_factory=dict)
-    created_at: datetime
-    updated_at: datetime
+    created_at: DMYDateTimeOut
+    updated_at: DMYDateTimeOut
 
 
 class LectureMaterialsResponse(BaseModel):
@@ -132,8 +136,7 @@ app = FastAPI(
             "name": "Лабораторная 1",
             "description": (
                 "Посещаемость лекций по термину или фразе. "
-                "Прямые запросы к Elasticsearch, MongoDB, PostgreSQL и Redis "
-                "с автоматическим fallback вторичных проекций на PostgreSQL."
+                "Прямые запросы к Elasticsearch, MongoDB, PostgreSQL и Redis."
             ),
         }
     ],
@@ -287,18 +290,17 @@ async def _load_students_cache_aside(
     tags=["Лабораторная 1"],
     summary="10 студентов с наименьшей посещаемостью лекций",
     description=(
-        "Находит лекции по термину или фразе через Elasticsearch (при недоступности — "
-        "fallback на PostgreSQL + MongoDB), проверяет материалы в MongoDB, читает "
-        "структурированные данные и партиционированную посещаемость из PostgreSQL "
-        "и карточки студентов через Redis cache-aside с fallback на PostgreSQL."
+        "Находит лекции по термину или фразе через Elasticsearch, проверяет материалы "
+        "в MongoDB, читает структурированные данные и партиционированную посещаемость "
+        "из PostgreSQL и карточки студентов через Redis."
     ),
 )
 async def lowest_attendance(
     request: Request,
     response: Response,
-    term: str = Query(..., min_length=1, max_length=500),
-    date_from: date = Query(...),
-    date_to: date = Query(...),
+    term: Annotated[str, Query(min_length=1, max_length=500)],
+    date_from: Annotated[DMYDate, Query(description="Дата начала периода (ДД-ММ-ГГГГ)")],
+    date_to: Annotated[DMYDate, Query(description="Дата окончания периода (ДД-ММ-ГГГГ)")],
     search_mode: Literal["phrase", "words"] = "words",
     department_id: UUID | None = None,
     specialty_id: UUID | None = None,
@@ -606,7 +608,7 @@ async def lowest_attendance(
     ) as rank_step:
         ranked: list[tuple[Fraction, str, ReportItem]] = []
         for student in students:
-            enrollment_date = date.fromisoformat(str(student["enrollment_date"]))
+            enrollment_date = parse_date_flex(student["enrollment_date"])
             relevant = [
                 lesson
                 for lesson in schedule_by_group.get(str(student["group_id"]), [])
@@ -740,10 +742,10 @@ async def lecture_materials(
     "/api/v1/reports/students/by-card/{student_card_number}",
     response_model=StudentCard,
     tags=["Лабораторная 1"],
-    summary="Карточка студента по номеру билета (Redis cache-aside + PostgreSQL)",
+    summary="Карточка студента по номеру билета (Redis + PostgreSQL)",
     description=(
         "Читает карточку студента из Redis по ключу student:card:{student_card_number} "
-        "с автоматическим fallback и прогревом из PostgreSQL. Возвращает X-Cache: HIT|MISS."
+        "с прогревом кэша из PostgreSQL. Возвращает X-Cache: HIT|MISS."
     ),
 )
 async def student_by_card(
