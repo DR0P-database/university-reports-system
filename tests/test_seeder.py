@@ -79,10 +79,17 @@ def test_dmy_date_format_and_no_fallback_in_openapi() -> None:
         ("group_svc_openapi", ROOT / "services/group-hours-report-service/app/main.py"),
     ]
     for mod_name, path in service_paths:
-        spec = importlib.util.spec_from_file_location(mod_name, path)
+        svc_dir = str(path.parents[1])
+        if svc_dir in sys.path:
+            sys.path.remove(svc_dir)
+        sys.path.insert(0, svc_dir)
+        for name in list(sys.modules):
+            if name == "app" or name.startswith("app."):
+                del sys.modules[name]
+        spec = importlib.util.spec_from_file_location("app.main", path)
         assert spec and spec.loader
         mod = importlib.util.module_from_spec(spec)
-        sys.modules[mod_name] = mod
+        sys.modules["app.main"] = mod
         spec.loader.exec_module(mod)
         schema = mod.app.openapi()
         for tag in schema.get("tags", []):

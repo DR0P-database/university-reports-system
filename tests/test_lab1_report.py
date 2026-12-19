@@ -224,12 +224,11 @@ def test_lab1_primary_path_uses_es_mongo_pg_redis_and_ranks_top10() -> None:
 
     with TestClient(mod.app) as client:
         mod.app.state.elastic = FakeES()
+        mod.app.state.neo4j = None
         mod.app.state.mongo = FakeMongo()
         mod.app.state.redis = FakeRedis()
         mod.app.state.session_factory = _session_factory(
             [
-                [lec_id],
-                [material_row],
                 [sched1, sched2],
                 [group_row],
                 student_ids,
@@ -247,7 +246,7 @@ def test_lab1_primary_path_uses_es_mongo_pg_redis_and_ranks_top10() -> None:
             },
         )
         assert res.status_code == 200
-        assert res.headers["X-Data-Sources"] == "elasticsearch,postgresql,mongodb,redis"
+        assert res.headers["X-Data-Sources"] == "elasticsearch,postgresql,redis"
         assert "X-Fallback" not in res.headers
         items = res.json()["items"]
         assert len(items) == 10
@@ -256,7 +255,6 @@ def test_lab1_primary_path_uses_es_mongo_pg_redis_and_ranks_top10() -> None:
             str(sid) for sid in student_ids[2:12]
         ]
         assert all(i["attendance_percent"] == 0.0 for i in items)
-        assert mongo_called == [mat_id]
         assert len(redis_written) == 11
 
         # Redis HIT on student card

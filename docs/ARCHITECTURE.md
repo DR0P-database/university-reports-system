@@ -136,7 +136,6 @@ erDiagram
 - временные поля — `TIMESTAMPTZ`, значения хранятся в UTC;
 - обязательные поля имеют `NOT NULL`;
 - изменяемые статусы представлены `VARCHAR + CHECK`, а не PostgreSQL `ENUM`;
-- теги лекций `lectures.tags` представлены `JSONB NOT NULL DEFAULT '[]'::jsonb`;
 - все FK и частые поля фильтрации индексируются явно;
 - `updated_at` обновляется приложением/генератором;
 - единая база `university_db` имеет одного владельца `university_user` и общую
@@ -478,6 +477,7 @@ erDiagram
     LECTURE_COURSES {
         UUID id PK
         UUID specialty_id FK
+        UUID department_id FK
         VARCHAR name
         TEXT description
         INT semester
@@ -494,7 +494,6 @@ erDiagram
         UUID course_id FK
         VARCHAR title
         TEXT annotation
-        JSONB tags
         VARCHAR lecture_type
         INT order_number
         TEXT requirements
@@ -589,6 +588,7 @@ erDiagram
   department_specialties.department_id -> departments.id (ON DELETE CASCADE)
   department_specialties.specialty_id  -> specialties.id (ON DELETE CASCADE)
   lecture_courses.specialty_id         -> specialties.id (ON DELETE RESTRICT)
+  lecture_courses.department_id        -> departments.id (ON DELETE RESTRICT)
   lectures.course_id                   -> lecture_courses.id (ON DELETE CASCADE)
   lecture_materials.lecture_id         -> lectures.id (ON DELETE CASCADE)
 

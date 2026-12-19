@@ -1,0 +1,14 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "extraPaths": [
+    ".",
+    "tools/data-seeder"
+  ],
+  "exclude": [
+    "**/.venv",
+    "**/__pycache__",
+    "docs/reports"
+  ]
+}

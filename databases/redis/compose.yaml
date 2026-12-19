@@ -29,6 +29,7 @@ services:
         condition: service_healthy
     networks:
       - database-network
+      - services-network
 
 volumes:
   redis-data:

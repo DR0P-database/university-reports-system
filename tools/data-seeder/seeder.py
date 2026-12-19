@@ -1147,6 +1147,56 @@ class UnifiedDataSeeder:
         for start in range(0, len(serialized_students), 250):
             await self.redis.set_many(serialized_students[start : start + 250])
 
+        # D. MongoDB: nested university hierarchies (university -> institutes -> departments -> specialties)
+        spec_by_id = {s.id: s for s in specialties}
+        specs_by_dept: dict[UUID, list[dict[str, Any]]] = defaultdict(list)
+        for ds in dept_specs:
+            if sp := spec_by_id.get(ds.specialty_id):
+                specs_by_dept[ds.department_id].append(
+                    {
+                        "id": str(sp.id),
+                        "name": sp.name,
+                        "code": sp.code,
+                        "degree_level": sp.degree_level,
+                        "duration_years": sp.duration_years,
+                        "is_primary": ds.is_primary,
+                    }
+                )
+        depts_by_inst: dict[UUID, list[dict[str, Any]]] = defaultdict(list)
+        for d in departments:
+            depts_by_inst[d.institute_id].append(
+                {
+                    "id": str(d.id),
+                    "name": d.name,
+                    "short_name": d.short_name,
+                    "head": d.head,
+                    "room": d.room,
+                    "specialties": specs_by_dept.get(d.id, []),
+                }
+            )
+        insts_by_univ: dict[UUID, list[dict[str, Any]]] = defaultdict(list)
+        for inst in institutes:
+            insts_by_univ[inst.university_id].append(
+                {
+                    "id": str(inst.id),
+                    "name": inst.name,
+                    "short_name": inst.short_name,
+                    "dean": inst.dean,
+                    "departments": depts_by_inst.get(inst.id, []),
+                }
+            )
+        hierarchy_docs = [
+            {
+                "_id": str(u.id),
+                "name": u.name,
+                "short_name": u.short_name,
+                "city": u.city,
+                "institutes": insts_by_univ.get(u.id, []),
+            }
+            for u in universities
+        ]
+        await self.mongo.replace_university_hierarchies(hierarchy_docs)
+
     async def verify(self) -> None:
         """Cross-check PostgreSQL (Source of Truth) against MongoDB, Elasticsearch, Neo4j, and Redis."""
         async with self.session_factory() as session:

@@ -11,6 +11,7 @@ from pymongo.asynchronous.collection import AsyncCollection
 from shared.stores.exceptions import StorageUnavailable
 
 MONGO_COLLECTION = "lecture_material_contents"
+MONGO_HIERARCHY_COLLECTION = "university_hierarchies"
 
 
 def build_mongo_uri() -> str:
@@ -38,6 +39,9 @@ class MongoMaterialStore:
         self.collection: AsyncCollection[dict[str, Any]] = self.client[
             self.database_name
         ][MONGO_COLLECTION]
+        self.hierarchies: AsyncCollection[dict[str, Any]] = self.client[
+            self.database_name
+        ][MONGO_HIERARCHY_COLLECTION]
 
     def reference(self, material_id: UUID | str) -> str:
         return f"mongodb://{self.database_name}/{MONGO_COLLECTION}/{material_id}"
@@ -88,6 +92,28 @@ class MongoMaterialStore:
             return int(await self.collection.count_documents({}))
         except Exception as exc:
             raise StorageUnavailable("mongodb", "MongoDB count failed") from exc
+
+    async def replace_university_hierarchies(
+        self, documents: list[dict[str, Any]]
+    ) -> None:
+        try:
+            await self.hierarchies.delete_many({})
+            if documents:
+                await self.hierarchies.insert_many(documents)
+        except Exception as exc:
+            raise StorageUnavailable("mongodb", "MongoDB hierarchy write failed") from exc
+
+    async def list_university_hierarchies(self) -> list[dict[str, Any]]:
+        try:
+            return [doc async for doc in self.hierarchies.find({}).sort("name", 1)]
+        except Exception as exc:
+            raise StorageUnavailable("mongodb", "MongoDB hierarchy read failed") from exc
+
+    async def count_university_hierarchies(self) -> int:
+        try:
+            return int(await self.hierarchies.count_documents({}))
+        except Exception as exc:
+            raise StorageUnavailable("mongodb", "MongoDB hierarchy count failed") from exc
 
     async def close(self) -> None:
         await self.client.close()
