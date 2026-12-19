@@ -46,7 +46,7 @@ def test_cross_domain_physical_foreign_keys_exist() -> None:
     assert fk_targets(Institute) == {"universities.id"}
     assert fk_targets(Department) == {"institutes.id"}
     assert fk_targets(DepartmentSpecialty) == {"departments.id", "specialties.id"}
-    assert fk_targets(LectureCourse) == {"specialties.id"}
+    assert fk_targets(LectureCourse) == {"specialties.id", "departments.id"}
     assert fk_targets(Lecture) == {"lecture_courses.id"}
     assert fk_targets(LectureMaterial) == {"lectures.id"}
     assert fk_targets(University) == set()

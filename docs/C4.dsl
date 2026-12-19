@@ -29,7 +29,7 @@ workspace "University Reports System" "C4-модель системы анали
                 r3Router = component "Lab3 Report Router" "Эндпоинты group-lecture-hours и groups; расчёт planned_hours, planned_hours_to_date и attended_hours на as_of_date." "FastAPI"
                 r3Neo = component "Neo4jGraphStore" "Обход StudentGroup -> Student и Schedule, список групп; fallback на PostgreSQL." "neo4j async"
                 r3Redis = component "RedisStudentCache" "Пакетный cache-aside карточек student:id:* с прогревом и fallback на PostgreSQL." "redis.asyncio"
-                r3Pg = component "PostgreSQL Repo + Fallback" "Чтение lecture_courses, lectures.tags, партиций attendance (partition pruning) и fallback при отказе Neo4j / Redis." "SQLAlchemy, asyncpg"
+                r3Pg = component "PostgreSQL Repo + Fallback" "Чтение lecture_courses (department_id == group.department_id), lectures, партиций attendance (partition pruning) и fallback при отказе Neo4j / Redis." "SQLAlchemy, asyncpg"
             }
 
             migrate = container "db-migrate" "Применяет единую Alembic-миграцию: 12 таблиц, физические FK, партиции attendance и ensure_attendance_partition()." "Alembic, SQLAlchemy" "Tool"

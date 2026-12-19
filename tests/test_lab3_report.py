@@ -79,6 +79,7 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
     now = datetime(2026, 9, 1, 10, 0, tzinfo=UTC)
     grp_id = uuid4()
     spec_id = uuid4()
+    dept_id = uuid4()
     course_id = uuid4()
     empty_course_id = uuid4()
     lec_special_id = uuid4()
@@ -90,7 +91,7 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
     group_dict = {
         "id": str(grp_id),
         "specialty_id": str(spec_id),
-        "department_id": str(uuid4()),
+        "department_id": str(dept_id),
         "name": "SEED-U1-G01",
         "enrollment_year": 2026,
         "curator": "Curator",
@@ -157,6 +158,7 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
     course_row = SimpleNamespace(
         id=course_id,
         specialty_id=spec_id,
+        department_id=dept_id,
         name="[SEED] Курс 1",
         description="desc",
         semester=1,
@@ -170,6 +172,7 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
     empty_course = SimpleNamespace(
         id=empty_course_id,
         specialty_id=spec_id,
+        department_id=dept_id,
         name="[SEED] Курс 2",
         description="desc",
         semester=2,
@@ -184,13 +187,11 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
         id=lec_special_id,
         course_id=course_id,
         lecture_type="lecture",
-        tags=["специальная-дисциплина"],
     )
     lec_general = SimpleNamespace(
         id=lec_general_id,
-        course_id=course_id,
+        course_id=uuid4(),
         lecture_type="lecture",
-        tags=["общая-дисциплина"],
     )
     att_row = SimpleNamespace(
         schedule_id=sc1_id,
@@ -240,7 +241,6 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
             "/api/v1/reports/group-lecture-hours",
             params={
                 "group_id": str(grp_id),
-                "discipline_tag": "специальная-дисциплина",
                 "as_of_date": "07-09-2026",
             },
         )
@@ -275,7 +275,6 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
                 "/api/v1/reports/group-lecture-hours",
                 params={
                     "group_id": str(grp_id),
-                    "discipline_tag": "специальная-дисциплина",
                 },
             )
             assert morning.status_code == 200
@@ -287,17 +286,9 @@ def test_lab3_primary_neo4j_redis_pg_and_as_of_date_cutoffs(monkeypatch) -> None
             "/api/v1/reports/group-lecture-hours",
             params={
                 "group_id": str(uuid4()),
-                "discipline_tag": "специальная-дисциплина",
             },
         )
         assert missing.status_code == 404
-
-        # Blank tag -> 422
-        blank = client.get(
-            "/api/v1/reports/group-lecture-hours",
-            params={"group_id": str(grp_id), "discipline_tag": "   "},
-        )
-        assert blank.status_code == 422
 
 
 def test_lab3_fallbacks_to_postgresql_when_neo4j_down() -> None:
@@ -305,6 +296,7 @@ def test_lab3_fallbacks_to_postgresql_when_neo4j_down() -> None:
     now = datetime(2026, 9, 1, 10, 0, tzinfo=UTC)
     grp_id = uuid4()
     spec_id = uuid4()
+    dept_id = uuid4()
     course_id = uuid4()
     lec_id = uuid4()
     st_id = uuid4()
@@ -351,6 +343,7 @@ def test_lab3_fallbacks_to_postgresql_when_neo4j_down() -> None:
     course_row = SimpleNamespace(
         id=course_id,
         specialty_id=spec_id,
+        department_id=group_row.department_id,
         name="[SEED] Курс 1",
         description="desc",
         semester=1,
@@ -365,7 +358,6 @@ def test_lab3_fallbacks_to_postgresql_when_neo4j_down() -> None:
         id=lec_id,
         course_id=course_id,
         lecture_type="lecture",
-        tags=["специальная-дисциплина"],
     )
     att_row = SimpleNamespace(
         schedule_id=sc_id,
@@ -408,7 +400,6 @@ def test_lab3_fallbacks_to_postgresql_when_neo4j_down() -> None:
             "/api/v1/reports/group-lecture-hours",
             params={
                 "group_id": str(grp_id),
-                "discipline_tag": "специальная-дисциплина",
                 "as_of_date": "07-09-2026",
             },
         )

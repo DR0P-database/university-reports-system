@@ -36,7 +36,6 @@ from shared.stores import (
 )
 
 SEED_NAMESPACE = UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
-SPECIAL_DISCIPLINE_TAG = "специальная-дисциплина"
 
 FIRST_NAMES = (
     "Александр",
@@ -285,10 +284,6 @@ def deterministic_id(key: str) -> UUID:
     return uuid5(SEED_NAMESPACE, key)
 
 
-def lecture_tags(order_number: int) -> list[str]:
-    return [SPECIAL_DISCIPLINE_TAG] if order_number in (1, 2) else ["общая-дисциплина"]
-
-
 def lecture_requirements(order_number: int) -> str | None:
     if order_number == 1:
         return "Проектор, экран, компьютер преподавателя"
@@ -528,10 +523,12 @@ class UnifiedDataSeeder:
                         .on_conflict_do_nothing(index_elements=[Institute.id])
                     )
 
+                    inst_dept_ids: list[UUID] = []
                     for d_idx in range(2):
                         d_num = d_idx + 1
                         d_key = f"SEED-U{u_num}-I{i_num}-D{d_num}"
                         d_id = deterministic_id(f"department:{d_key}")
+                        inst_dept_ids.append(d_id)
                         await session.execute(
                             pg_insert(Department)
                             .values(
@@ -546,6 +543,10 @@ class UnifiedDataSeeder:
                             )
                             .on_conflict_do_nothing(index_elements=[Department.id])
                         )
+
+                    for d_idx in range(2):
+                        d_id = inst_dept_ids[d_idx]
+                        other_d_id = inst_dept_ids[1 - d_idx]
 
                         s_num = i_idx * 2 + d_idx + 1
                         s_code = f"SEED-U{u_num}-S{s_num}"
@@ -591,11 +592,13 @@ class UnifiedDataSeeder:
                             c_num = c_idx + 1
                             c_name = f"[SEED] {s_code} курс {c_num}"
                             c_id = deterministic_id(f"course:{c_name}")
+                            course_dept_id = d_id if c_idx == 0 else other_d_id
                             await session.execute(
                                 pg_insert(LectureCourse)
                                 .values(
                                     id=c_id,
                                     specialty_id=actual_s_id,
+                                    department_id=course_dept_id,
                                     name=c_name,
                                     description="Автоматически сгенерированный учебный курс",
                                     semester=c_num,
@@ -606,8 +609,12 @@ class UnifiedDataSeeder:
                                     created_at=now,
                                     updated_at=now,
                                 )
-                                .on_conflict_do_nothing(
-                                    index_elements=[LectureCourse.id]
+                                .on_conflict_do_update(
+                                    index_elements=[LectureCourse.id],
+                                    set_={
+                                        "department_id": course_dept_id,
+                                        "updated_at": now,
+                                    },
                                 )
                             )
 
@@ -623,7 +630,6 @@ class UnifiedDataSeeder:
                                         course_id=c_id,
                                         title=l_title,
                                         annotation="Автоматически сгенерированная лекция",
-                                        tags=lecture_tags(order_num),
                                         lecture_type=l_type,
                                         order_number=order_num,
                                         duration_minutes=90,
@@ -637,7 +643,6 @@ class UnifiedDataSeeder:
                                             Lecture.order_number,
                                         ],
                                         set_={
-                                            "tags": lecture_tags(order_num),
                                             "requirements": lecture_requirements(
                                                 order_num
                                             ),

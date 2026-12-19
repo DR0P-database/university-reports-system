@@ -148,7 +148,7 @@ usecase "2.3.4\nРассчитать плановые\nи посещённые �
 
 rectangle "────────────────────────────\nD4.1 · Neo4j\nГраф групп, студентов и расписания\n────────────────────────────" as n4 #transparent;line:transparent
 rectangle "────────────────────────────\nD4.2 · Redis\nКэш карточек student:id:*\n────────────────────────────" as rd #transparent;line:transparent
-rectangle "────────────────────────────────────────\nD2 · PostgreSQL (university_db)\nstudents, lecture_courses, lectures.tags, партиции attendance\n────────────────────────────────────────" as pg #transparent;line:transparent
+rectangle "────────────────────────────────────────\nD2 · PostgreSQL (university_db)\nstudents, lecture_courses (department_id), lectures, партиции attendance\n────────────────────────────────────────" as pg #transparent;line:transparent
 
 gw --> p231 : ID группы, тег\nдисциплины, дата
 p231 --> p232 : Группа, её студенты\nи расписание занятий

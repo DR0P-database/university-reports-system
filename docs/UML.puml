@@ -46,6 +46,7 @@ class DepartmentSpecialty <<table: department_specialties>> {
 class LectureCourse <<table: lecture_courses>> {
   +id : UUID <<PK>>
   +specialty_id : UUID <<FK>>
+  +department_id : UUID <<FK>>
   +name : VARCHAR(500)
   +semester : SMALLINT [1..12]
   +total_hours : SMALLINT
@@ -56,7 +57,6 @@ class Lecture <<table: lectures>> {
   +course_id : UUID <<FK>>
   +title : VARCHAR(500)
   +annotation : TEXT
-  +tags : JSONB
   +lecture_type : VARCHAR(20)
   +order_number : SMALLINT
   +requirements : TEXT
@@ -127,6 +127,7 @@ Specialty "1" -- "0..*" StudentGroup : FK RESTRICT
 Department "1" -- "0..*" StudentGroup : FK RESTRICT
 StudentGroup "1" *-- "1..*" Student : FK RESTRICT
 Lecture "1" -- "0..*" Schedule : FK RESTRICT
+Department "1" -- "0..*" LectureCourse : FK RESTRICT
 StudentGroup "1" -- "0..*" Schedule : FK RESTRICT
 Schedule "1" -- "0..*" Attendance : FK RESTRICT
 Student "1" -- "0..*" Attendance : FK RESTRICT

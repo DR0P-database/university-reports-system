@@ -51,7 +51,6 @@ class HoursItem(BaseModel):
 
 class GroupHoursReport(BaseModel):
     group: dict[str, Any]
-    discipline_tag: str
     as_of_date: DMYDateOut
     timezone: str
     academic_hours_per_lecture: int = 2
@@ -285,8 +284,9 @@ async def list_groups(
     summary="План и посещённые часы по студентам группы и предметам",
     description=(
         "Читает группу, студентов и расписание через обход графа Neo4j, "
-        "загружает карточки студентов через Redis, курсы, "
-        "лекции с тегами и партиционированную посещаемость из PostgreSQL."
+        "загружает карточки студентов через Redis, спецкурсы выпускающей кафедры группы "
+        "(LectureCourse.department_id == StudentGroup.department_id), лекции и "
+        "партиционированную посещаемость из PostgreSQL."
     ),
 )
 async def group_hours(
@@ -297,20 +297,11 @@ async def group_hours(
         None,
         description="Дата отчёта включительно (ДД-ММ-ГГГГ). Без параметра — сегодня в часовом поясе отчёта.",
     ),
-    discipline_tag: str = Query(
-        ...,
-        min_length=1,
-        max_length=200,
-        description="Точная метка специальной дисциплины в tags лекции; для SEED-данных: специальная-дисциплина",
-    ),
 ) -> GroupHoursReport:
     timezone = os.getenv("REPORT_TIMEZONE", "Europe/Moscow")
     now = datetime.now(ZoneInfo(timezone)).replace(tzinfo=None)
     report_date = as_of_date or now.date()
     cutoff = min(now, datetime.combine(report_date, time.max))
-    tag = discipline_tag.strip()
-    if not tag:
-        raise HTTPException(422, "discipline_tag must not be blank")
 
     sources_used: list[str] = []
     fallbacks: list[str] = []
@@ -387,31 +378,35 @@ async def group_hours(
                 await request.app.state.redis.set_many(students)
                 warm_step.set(rows_out=len(students))
 
-    # 3. PostgreSQL: courses of group specialty & tagged lectures
+    # 3. PostgreSQL: special courses of group's graduating department & their lectures
     specialty_uuid = UUID(str(group["specialty_id"]))
+    department_uuid = UUID(str(group["department_id"]))
     schedule_lecture_ids = sorted({UUID(str(row["lecture_id"])) for row in schedules})
     with flow.step(
         source="postgresql",
-        operation="select_specialty_courses_and_tagged_lectures",
+        operation="select_department_special_courses_and_lectures",
         populates=["items[].course"],
         rows_in=len(schedule_lecture_ids),
-        discipline_tag=tag,
+        department_id=str(department_uuid),
     ) as pg_courses_step:
         try:
             async with request.app.state.session_factory() as session:
                 course_rows = list(
                     await session.scalars(
                         select(LectureCourse).where(
-                            LectureCourse.specialty_id == specialty_uuid
+                            LectureCourse.specialty_id == specialty_uuid,
+                            LectureCourse.department_id == department_uuid,
                         )
                     )
                 )
+                special_course_ids = [row.id for row in course_rows]
                 lecture_rows: list[Lecture] = []
-                if schedule_lecture_ids:
+                if schedule_lecture_ids and special_course_ids:
                     lecture_rows = list(
                         await session.scalars(
                             select(Lecture).where(
                                 Lecture.id.in_(schedule_lecture_ids),
+                                Lecture.course_id.in_(special_course_ids),
                                 Lecture.lecture_type == "lecture",
                             )
                         )
@@ -427,10 +422,12 @@ async def group_hours(
         )
 
     courses = [serialize_course(row) for row in course_rows]
+    special_course_id_strs = {str(row.id) for row in course_rows}
     lectures = {
         str(row.id): row
         for row in lecture_rows
-        if row.lecture_type == "lecture" and tag in (row.tags or [])
+        if row.lecture_type == "lecture"
+        and str(row.course_id) in special_course_id_strs
     }
 
     lessons = {
@@ -554,18 +551,17 @@ async def group_hours(
                 if used_neo4j and redis_ok
                 else "postgresql.students"
             ),
-            "items[].course": "postgresql.lecture_courses",
+            "items[].course": "postgresql.lecture_courses (department_id == group.department_id)",
             "items[].planned_hours,planned_hours_to_date": (
-                "neo4j (Schedule) + postgresql.lectures (tags)"
+                "neo4j (Schedule) + postgresql.lectures"
                 if used_neo4j
-                else "postgresql.schedule + postgresql.lectures (tags)"
+                else "postgresql.schedule + postgresql.lectures"
             ),
             "items[].attended_hours": "postgresql.attendance (weekly partitions)",
         },
     )
     return GroupHoursReport(
         group=group,
-        discipline_tag=tag,
         as_of_date=report_date,
         timezone=timezone,
         items=items,

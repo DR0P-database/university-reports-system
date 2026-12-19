@@ -36,12 +36,9 @@ def test_seed_config_defaults_match_reference_dataset() -> None:
     assert cfg.expected_graph_relationship_count == 1496
 
 
-def test_deterministic_ids_tags_and_materials() -> None:
+def test_deterministic_ids_and_materials() -> None:
     seeder = _load_seeder()
     assert seeder.deterministic_id("same-key") == seeder.deterministic_id("same-key")
-    assert seeder.lecture_tags(1) == ["специальная-дисциплина"]
-    assert seeder.lecture_tags(2) == ["специальная-дисциплина"]
-    assert seeder.lecture_tags(3) == ["общая-дисциплина"]
     assert seeder.lecture_requirements(1) is not None
     assert seeder.lecture_requirements(4) is not None
     assert seeder.lecture_requirements(2) is None

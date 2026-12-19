@@ -224,6 +224,7 @@ def serialize_course(row: LectureCourse) -> dict[str, Any]:
     return {
         "id": str(row.id),
         "specialty_id": str(row.specialty_id),
+        "department_id": str(row.department_id) if row.department_id is not None else None,
         "name": row.name,
         "description": row.description,
         "semester": row.semester,
@@ -242,7 +243,6 @@ def serialize_lecture(row: Lecture) -> dict[str, Any]:
         "course_id": str(row.course_id),
         "title": row.title,
         "annotation": row.annotation,
-        "tags": list(row.tags or []),
         "lecture_type": row.lecture_type,
         "order_number": row.order_number,
         "duration_minutes": row.duration_minutes,

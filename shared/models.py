@@ -102,6 +102,9 @@ class Department(TimestampMixin, Base):
     student_groups: Mapped[list[StudentGroup]] = relationship(
         back_populates="department"
     )
+    lecture_courses: Mapped[list[LectureCourse]] = relationship(
+        back_populates="department"
+    )
 
     __table_args__ = (Index("ix_departments_institute_id", "institute_id"),)
 
@@ -181,6 +184,11 @@ class LectureCourse(TimestampMixin, Base):
         ForeignKey("specialties.id", ondelete="RESTRICT"),
         nullable=False,
     )
+    department_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("departments.id", ondelete="RESTRICT"),
+        nullable=True,
+    )
     name: Mapped[str] = mapped_column(String(500), nullable=False)
     description: Mapped[str | None] = mapped_column(Text)
     semester: Mapped[int] = mapped_column(SmallInteger, nullable=False)
@@ -196,6 +204,9 @@ class LectureCourse(TimestampMixin, Base):
     )
 
     specialty: Mapped[Specialty] = relationship(back_populates="lecture_courses")
+    department: Mapped[Department | None] = relationship(
+        back_populates="lecture_courses"
+    )
     lectures: Mapped[list[Lecture]] = relationship(
         back_populates="course", cascade="all, delete-orphan"
     )
@@ -211,6 +222,7 @@ class LectureCourse(TimestampMixin, Base):
             name="hours_sum_valid",
         ),
         Index("ix_lecture_courses_specialty_id", "specialty_id"),
+        Index("ix_lecture_courses_department_id", "department_id"),
     )
 
 
@@ -227,9 +239,6 @@ class Lecture(TimestampMixin, Base):
     )
     title: Mapped[str] = mapped_column(String(500), nullable=False)
     annotation: Mapped[str | None] = mapped_column(Text)
-    tags: Mapped[list[str]] = mapped_column(
-        JSON_TYPE, nullable=False, server_default=text("'[]'")
-    )
     lecture_type: Mapped[str] = mapped_column(String(20), nullable=False)
     order_number: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     duration_minutes: Mapped[int] = mapped_column(
@@ -295,6 +304,11 @@ class StudentGroup(TimestampMixin, Base):
         Uuid(as_uuid=True),
         ForeignKey("specialties.id", ondelete="RESTRICT"),
         nullable=False,
+    )
+    department_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("departments.id", ondelete="RESTRICT"),
+        nullable=True,
     )
     department_id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True),

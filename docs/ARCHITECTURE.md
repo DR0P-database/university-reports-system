@@ -117,6 +117,7 @@ erDiagram
     DEPARTMENTS ||--o{ DEPARTMENT_SPECIALTIES : has
     SPECIALTIES ||--o{ DEPARTMENT_SPECIALTIES : assigned
     SPECIALTIES ||--|{ LECTURE_COURSES : includes
+    DEPARTMENTS ||--o{ LECTURE_COURSES : "FK department_id"
     LECTURE_COURSES ||--|{ LECTURES : contains
     LECTURES ||--|{ LECTURE_MATERIALS : has
 
@@ -150,8 +151,8 @@ erDiagram
 | `departments` | `id`, `institute_id`, `name`, `short_name`, `head`, `room`, timestamps | FK на `institutes`, `ON DELETE RESTRICT` |
 | `specialties` | `id`, `name`, `code`, `degree_level`, `duration_years`, timestamps | уникальный `code`; degree: `bachelor`/`master`/`specialist` |
 | `department_specialties` | `department_id`, `specialty_id`, `is_primary`, `created_at` | составной PK; каскадное удаление; одна primary-кафедра на специальность |
-| `lecture_courses` | `id`, `specialty_id`, `name`, `description`, `semester`, часы, timestamps | FK на `specialties` (`RESTRICT`); `semester` 1..12; сумма компонент не больше `total_hours` |
-| `lectures` | `id`, `course_id`, `title`, `annotation`, `tags`, `lecture_type`, `order_number`, `duration_minutes`, `requirements`, timestamps | FK на `lecture_courses` (`CASCADE`); уникально `(course_id, order_number)` |
+| `lecture_courses` | `id`, `specialty_id`, `department_id`, `name`, `description`, `semester`, часы, timestamps | FK на `specialties` и `departments` (`RESTRICT`); `semester` 1..12; сумма компонент не больше `total_hours` |
+| `lectures` | `id`, `course_id`, `title`, `annotation`, `lecture_type`, `order_number`, `duration_minutes`, `requirements`, timestamps | FK на `lecture_courses` (`CASCADE`); уникально `(course_id, order_number)` |
 | `lecture_materials` | `id`, `lecture_id`, `content_type`, `title`, `file_url`, `content_ref`, timestamps | FK на `lectures` (`CASCADE`); должен быть `content_ref` или `file_url` |
 
 Допустимые `content_type`: `text`, `presentation`, `pdf`, `video_link`,
@@ -227,6 +228,7 @@ departments.institute_id             -> institutes.id (RESTRICT)
 department_specialties.department_id -> departments.id (CASCADE)
 department_specialties.specialty_id  -> specialties.id (CASCADE)
 lecture_courses.specialty_id         -> specialties.id (RESTRICT)
+lecture_courses.department_id        -> departments.id (RESTRICT)
 lectures.course_id                   -> lecture_courses.id (CASCADE)
 lecture_materials.lecture_id         -> lectures.id (CASCADE)
 student_groups.specialty_id          -> specialties.id (RESTRICT)
@@ -420,6 +422,7 @@ erDiagram
     DEPARTMENTS ||--o{ DEPARTMENT_SPECIALTIES : has
     SPECIALTIES ||--o{ DEPARTMENT_SPECIALTIES : assigned_to
     SPECIALTIES ||--|{ LECTURE_COURSES : includes
+    DEPARTMENTS ||--o{ LECTURE_COURSES : "FK department_id"
     LECTURE_COURSES ||--|{ LECTURES : contains
     LECTURES ||--|{ LECTURE_MATERIALS : has
     STUDENT_GROUPS ||--|{ STUDENTS : contains
@@ -988,9 +991,10 @@ Neo4j, Redis и PostgreSQL, доступный через JWT Gateway по
   PostgreSQL (`X-Fallback: neo4j->postgresql`).
 - Гидратирует полные карточки студентов через Redis cache-aside с fallback и
   прогревом из PostgreSQL (`X-Fallback: redis->postgresql` при отказе Redis).
-- Из PostgreSQL загружает курсы специальности (`lecture_courses`), отбирает
-  лекции (`lecture_type = 'lecture'`) с точной меткой `discipline_tag` в
-  `lectures.tags` и читает партиционированные отметки `attendance` с
+- Из PostgreSQL загружает спецкурсы выпускающей кафедры группы
+  (`lecture_courses.specialty_id = group.specialty_id` и
+  `lecture_courses.department_id = group.department_id`), отбирает их лекции
+  (`lecture_type = 'lecture'`) и читает партиционированные отметки `attendance` с
   ограничением недель (partition pruning) и проверкой совпадения недель (`503`
   при несогласованности).
 - Одна лекция равна 2 академическим часам. Для каждой пары «студент — курс»
